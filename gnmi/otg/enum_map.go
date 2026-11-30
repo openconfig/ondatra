@@ -57,6 +57,12 @@ var ΛEnum = map[string]map[int64]ygot.EnumDefinition{
 		5: {Name: "SET"},
 		6: {Name: "PERSISTENT"},
 	},
+	"E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType": {
+		1: {Name: "MATCHED_VRF_ROUTES"},
+	},
+	"E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType": {
+		1: {Name: "MATCHED_VRF_ROUTES"},
+	},
 	"E_BgpPeer_SessionState": {
 		1: {Name: "IDLE"},
 		2: {Name: "CONNECT"},
@@ -160,7 +166,17 @@ var ΛEnum = map[string]map[int64]ygot.EnumDefinition{
 		2: {Name: "EGP"},
 		3: {Name: "INCOMPLETE"},
 	},
+	"E_Ipv4MplsVpnUnicastPrefixes_Route_Origin": {
+		1: {Name: "IGP"},
+		2: {Name: "EGP"},
+		3: {Name: "INCOMPLETE"},
+	},
 	"E_Ipv6MplsUnicastPrefix_Origin": {
+		1: {Name: "IGP"},
+		2: {Name: "EGP"},
+		3: {Name: "INCOMPLETE"},
+	},
+	"E_Ipv6MplsVpnUnicastPrefixes_Route_Origin": {
 		1: {Name: "IGP"},
 		2: {Name: "EGP"},
 		3: {Name: "INCOMPLETE"},
@@ -316,6 +332,9 @@ var ΛEnum = map[string]map[int64]ygot.EnumDefinition{
 		3: {Name: "AS_CONFED_SEQUENCE"},
 		4: {Name: "AS_CONFED_SET"},
 	},
+	"E_State_ServiceBindingType": {
+		1: {Name: "LABEL"},
+	},
 	"E_State_Type": {
 		1: {Name: "POINT_TO_POINT"},
 		2: {Name: "TRANSIT"},
@@ -407,6 +426,39 @@ func initΛEnumTypes() {
 		"/bgp-peers/bgp-peer/ipv4-mpls-unicast-prefixes/ipv4-mpls-unicast-prefix/state/origin": {
 			reflect.TypeOf((E_Ipv4MplsUnicastPrefix_Origin)(0)),
 		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type": {
+			reflect.TypeOf((E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path/segment-type": {
+			reflect.TypeOf((E_State_SegmentType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community/community-type": {
+			reflect.TypeOf((E_State_CommunityType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type": {
+			reflect.TypeOf((E_ExtendedCommunity_BgpExtendedCommunityStructuredType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type": {
+			reflect.TypeOf((E_Structured_NonTransitive_2OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type": {
+			reflect.TypeOf((E_Structured_Transitive_2OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type": {
+			reflect.TypeOf((E_Structured_Transitive_4OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type": {
+			reflect.TypeOf((E_Structured_TransitiveIpv4AddressType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type": {
+			reflect.TypeOf((E_Structured_TransitiveOpaqueType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label": {
+			reflect.TypeOf((E_Types_MplsLabel_Enum)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin": {
+			reflect.TypeOf((E_Ipv4MplsVpnUnicastPrefixes_Route_Origin)(0)),
+		},
 		"/bgp-peers/bgp-peer/ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix/state/as-path/segment-type": {
 			reflect.TypeOf((E_State_SegmentType)(0)),
 		},
@@ -436,6 +488,42 @@ func initΛEnumTypes() {
 		},
 		"/bgp-peers/bgp-peer/ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix/state/origin": {
 			reflect.TypeOf((E_Ipv6MplsUnicastPrefix_Origin)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type": {
+			reflect.TypeOf((E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path/segment-type": {
+			reflect.TypeOf((E_State_SegmentType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community/community-type": {
+			reflect.TypeOf((E_State_CommunityType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type": {
+			reflect.TypeOf((E_ExtendedCommunity_BgpExtendedCommunityStructuredType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type": {
+			reflect.TypeOf((E_Structured_NonTransitive_2OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type": {
+			reflect.TypeOf((E_Structured_Transitive_2OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type": {
+			reflect.TypeOf((E_Structured_Transitive_4OctetAsType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type": {
+			reflect.TypeOf((E_Structured_TransitiveIpv4AddressType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type": {
+			reflect.TypeOf((E_Structured_TransitiveOpaqueType)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin": {
+			reflect.TypeOf((E_Ipv6MplsVpnUnicastPrefixes_Route_Origin)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label": {
+			reflect.TypeOf((E_Types_MplsLabel_Enum)(0)),
+		},
+		"/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type": {
+			reflect.TypeOf((E_State_ServiceBindingType)(0)),
 		},
 		"/bgp-peers/bgp-peer/state/session-state": {
 			reflect.TypeOf((E_BgpPeer_SessionState)(0)),

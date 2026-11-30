@@ -103,6 +103,64 @@ const (
 	AdjacencySid_Flags_PERSISTENT E_AdjacencySid_Flags = 6
 )
 
+// E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType is a derived int64 type which is used to represent
+// the enumerated node BgpPeer_Ipv4MplsVpnUnicastPrefixesType. An additional value named
+// BgpPeer_Ipv4MplsVpnUnicastPrefixesType_UNSET is added to the enumeration which is used as
+// the nil value, indicating that the enumeration was not explicitly set by
+// the program importing the generated structures.
+type E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType int64
+
+// IsYANGGoEnum ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixesType implements the yang.GoEnum
+// interface. This ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixesType can be identified as a
+// mapped type for a YANG enumeration.
+func (E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType) IsYANGGoEnum() {}
+
+// ΛMap returns the value lookup map associated with  BgpPeer_Ipv4MplsVpnUnicastPrefixesType.
+func (E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType) ΛMap() map[string]map[int64]ygot.EnumDefinition {
+	return ΛEnum
+}
+
+// String returns a logging-friendly string for E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType.
+func (e E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType) String() string {
+	return ygot.EnumLogString(e, int64(e), "E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType")
+}
+
+const (
+	// BgpPeer_Ipv4MplsVpnUnicastPrefixesType_UNSET corresponds to the value UNSET of BgpPeer_Ipv4MplsVpnUnicastPrefixesType
+	BgpPeer_Ipv4MplsVpnUnicastPrefixesType_UNSET E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType = 0
+	// BgpPeer_Ipv4MplsVpnUnicastPrefixesType_MATCHED_VRF_ROUTES corresponds to the value MATCHED_VRF_ROUTES of BgpPeer_Ipv4MplsVpnUnicastPrefixesType
+	BgpPeer_Ipv4MplsVpnUnicastPrefixesType_MATCHED_VRF_ROUTES E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType = 1
+)
+
+// E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType is a derived int64 type which is used to represent
+// the enumerated node BgpPeer_Ipv6MplsVpnUnicastPrefixesType. An additional value named
+// BgpPeer_Ipv6MplsVpnUnicastPrefixesType_UNSET is added to the enumeration which is used as
+// the nil value, indicating that the enumeration was not explicitly set by
+// the program importing the generated structures.
+type E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType int64
+
+// IsYANGGoEnum ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixesType implements the yang.GoEnum
+// interface. This ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixesType can be identified as a
+// mapped type for a YANG enumeration.
+func (E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType) IsYANGGoEnum() {}
+
+// ΛMap returns the value lookup map associated with  BgpPeer_Ipv6MplsVpnUnicastPrefixesType.
+func (E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType) ΛMap() map[string]map[int64]ygot.EnumDefinition {
+	return ΛEnum
+}
+
+// String returns a logging-friendly string for E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType.
+func (e E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType) String() string {
+	return ygot.EnumLogString(e, int64(e), "E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType")
+}
+
+const (
+	// BgpPeer_Ipv6MplsVpnUnicastPrefixesType_UNSET corresponds to the value UNSET of BgpPeer_Ipv6MplsVpnUnicastPrefixesType
+	BgpPeer_Ipv6MplsVpnUnicastPrefixesType_UNSET E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType = 0
+	// BgpPeer_Ipv6MplsVpnUnicastPrefixesType_MATCHED_VRF_ROUTES corresponds to the value MATCHED_VRF_ROUTES of BgpPeer_Ipv6MplsVpnUnicastPrefixesType
+	BgpPeer_Ipv6MplsVpnUnicastPrefixesType_MATCHED_VRF_ROUTES E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType = 1
+)
+
 // E_BgpPeer_SessionState is a derived int64 type which is used to represent
 // the enumerated node BgpPeer_SessionState. An additional value named
 // BgpPeer_SessionState_UNSET is added to the enumeration which is used as
@@ -745,6 +803,39 @@ const (
 	Ipv4MplsUnicastPrefix_Origin_INCOMPLETE E_Ipv4MplsUnicastPrefix_Origin = 3
 )
 
+// E_Ipv4MplsVpnUnicastPrefixes_Route_Origin is a derived int64 type which is used to represent
+// the enumerated node Ipv4MplsVpnUnicastPrefixes_Route_Origin. An additional value named
+// Ipv4MplsVpnUnicastPrefixes_Route_Origin_UNSET is added to the enumeration which is used as
+// the nil value, indicating that the enumeration was not explicitly set by
+// the program importing the generated structures.
+type E_Ipv4MplsVpnUnicastPrefixes_Route_Origin int64
+
+// IsYANGGoEnum ensures that Ipv4MplsVpnUnicastPrefixes_Route_Origin implements the yang.GoEnum
+// interface. This ensures that Ipv4MplsVpnUnicastPrefixes_Route_Origin can be identified as a
+// mapped type for a YANG enumeration.
+func (E_Ipv4MplsVpnUnicastPrefixes_Route_Origin) IsYANGGoEnum() {}
+
+// ΛMap returns the value lookup map associated with  Ipv4MplsVpnUnicastPrefixes_Route_Origin.
+func (E_Ipv4MplsVpnUnicastPrefixes_Route_Origin) ΛMap() map[string]map[int64]ygot.EnumDefinition {
+	return ΛEnum
+}
+
+// String returns a logging-friendly string for E_Ipv4MplsVpnUnicastPrefixes_Route_Origin.
+func (e E_Ipv4MplsVpnUnicastPrefixes_Route_Origin) String() string {
+	return ygot.EnumLogString(e, int64(e), "E_Ipv4MplsVpnUnicastPrefixes_Route_Origin")
+}
+
+const (
+	// Ipv4MplsVpnUnicastPrefixes_Route_Origin_UNSET corresponds to the value UNSET of Ipv4MplsVpnUnicastPrefixes_Route_Origin
+	Ipv4MplsVpnUnicastPrefixes_Route_Origin_UNSET E_Ipv4MplsVpnUnicastPrefixes_Route_Origin = 0
+	// Ipv4MplsVpnUnicastPrefixes_Route_Origin_IGP corresponds to the value IGP of Ipv4MplsVpnUnicastPrefixes_Route_Origin
+	Ipv4MplsVpnUnicastPrefixes_Route_Origin_IGP E_Ipv4MplsVpnUnicastPrefixes_Route_Origin = 1
+	// Ipv4MplsVpnUnicastPrefixes_Route_Origin_EGP corresponds to the value EGP of Ipv4MplsVpnUnicastPrefixes_Route_Origin
+	Ipv4MplsVpnUnicastPrefixes_Route_Origin_EGP E_Ipv4MplsVpnUnicastPrefixes_Route_Origin = 2
+	// Ipv4MplsVpnUnicastPrefixes_Route_Origin_INCOMPLETE corresponds to the value INCOMPLETE of Ipv4MplsVpnUnicastPrefixes_Route_Origin
+	Ipv4MplsVpnUnicastPrefixes_Route_Origin_INCOMPLETE E_Ipv4MplsVpnUnicastPrefixes_Route_Origin = 3
+)
+
 // E_Ipv6MplsUnicastPrefix_Origin is a derived int64 type which is used to represent
 // the enumerated node Ipv6MplsUnicastPrefix_Origin. An additional value named
 // Ipv6MplsUnicastPrefix_Origin_UNSET is added to the enumeration which is used as
@@ -774,6 +865,39 @@ const (
 	Ipv6MplsUnicastPrefix_Origin_EGP E_Ipv6MplsUnicastPrefix_Origin = 2
 	// Ipv6MplsUnicastPrefix_Origin_INCOMPLETE corresponds to the value INCOMPLETE of Ipv6MplsUnicastPrefix_Origin
 	Ipv6MplsUnicastPrefix_Origin_INCOMPLETE E_Ipv6MplsUnicastPrefix_Origin = 3
+)
+
+// E_Ipv6MplsVpnUnicastPrefixes_Route_Origin is a derived int64 type which is used to represent
+// the enumerated node Ipv6MplsVpnUnicastPrefixes_Route_Origin. An additional value named
+// Ipv6MplsVpnUnicastPrefixes_Route_Origin_UNSET is added to the enumeration which is used as
+// the nil value, indicating that the enumeration was not explicitly set by
+// the program importing the generated structures.
+type E_Ipv6MplsVpnUnicastPrefixes_Route_Origin int64
+
+// IsYANGGoEnum ensures that Ipv6MplsVpnUnicastPrefixes_Route_Origin implements the yang.GoEnum
+// interface. This ensures that Ipv6MplsVpnUnicastPrefixes_Route_Origin can be identified as a
+// mapped type for a YANG enumeration.
+func (E_Ipv6MplsVpnUnicastPrefixes_Route_Origin) IsYANGGoEnum() {}
+
+// ΛMap returns the value lookup map associated with  Ipv6MplsVpnUnicastPrefixes_Route_Origin.
+func (E_Ipv6MplsVpnUnicastPrefixes_Route_Origin) ΛMap() map[string]map[int64]ygot.EnumDefinition {
+	return ΛEnum
+}
+
+// String returns a logging-friendly string for E_Ipv6MplsVpnUnicastPrefixes_Route_Origin.
+func (e E_Ipv6MplsVpnUnicastPrefixes_Route_Origin) String() string {
+	return ygot.EnumLogString(e, int64(e), "E_Ipv6MplsVpnUnicastPrefixes_Route_Origin")
+}
+
+const (
+	// Ipv6MplsVpnUnicastPrefixes_Route_Origin_UNSET corresponds to the value UNSET of Ipv6MplsVpnUnicastPrefixes_Route_Origin
+	Ipv6MplsVpnUnicastPrefixes_Route_Origin_UNSET E_Ipv6MplsVpnUnicastPrefixes_Route_Origin = 0
+	// Ipv6MplsVpnUnicastPrefixes_Route_Origin_IGP corresponds to the value IGP of Ipv6MplsVpnUnicastPrefixes_Route_Origin
+	Ipv6MplsVpnUnicastPrefixes_Route_Origin_IGP E_Ipv6MplsVpnUnicastPrefixes_Route_Origin = 1
+	// Ipv6MplsVpnUnicastPrefixes_Route_Origin_EGP corresponds to the value EGP of Ipv6MplsVpnUnicastPrefixes_Route_Origin
+	Ipv6MplsVpnUnicastPrefixes_Route_Origin_EGP E_Ipv6MplsVpnUnicastPrefixes_Route_Origin = 2
+	// Ipv6MplsVpnUnicastPrefixes_Route_Origin_INCOMPLETE corresponds to the value INCOMPLETE of Ipv6MplsVpnUnicastPrefixes_Route_Origin
+	Ipv6MplsVpnUnicastPrefixes_Route_Origin_INCOMPLETE E_Ipv6MplsVpnUnicastPrefixes_Route_Origin = 3
 )
 
 // E_Ipv6Reachability_Prefix_OriginType is a derived int64 type which is used to represent
@@ -1678,6 +1802,33 @@ const (
 	State_SegmentType_AS_CONFED_SEQUENCE E_State_SegmentType = 3
 	// State_SegmentType_AS_CONFED_SET corresponds to the value AS_CONFED_SET of State_SegmentType
 	State_SegmentType_AS_CONFED_SET E_State_SegmentType = 4
+)
+
+// E_State_ServiceBindingType is a derived int64 type which is used to represent
+// the enumerated node State_ServiceBindingType. An additional value named
+// State_ServiceBindingType_UNSET is added to the enumeration which is used as
+// the nil value, indicating that the enumeration was not explicitly set by
+// the program importing the generated structures.
+type E_State_ServiceBindingType int64
+
+// IsYANGGoEnum ensures that State_ServiceBindingType implements the yang.GoEnum
+// interface. This ensures that State_ServiceBindingType can be identified as a
+// mapped type for a YANG enumeration.
+func (E_State_ServiceBindingType) IsYANGGoEnum() {}
+
+// ΛMap returns the value lookup map associated with  State_ServiceBindingType.
+func (E_State_ServiceBindingType) ΛMap() map[string]map[int64]ygot.EnumDefinition { return ΛEnum }
+
+// String returns a logging-friendly string for E_State_ServiceBindingType.
+func (e E_State_ServiceBindingType) String() string {
+	return ygot.EnumLogString(e, int64(e), "E_State_ServiceBindingType")
+}
+
+const (
+	// State_ServiceBindingType_UNSET corresponds to the value UNSET of State_ServiceBindingType
+	State_ServiceBindingType_UNSET E_State_ServiceBindingType = 0
+	// State_ServiceBindingType_LABEL corresponds to the value LABEL of State_ServiceBindingType
+	State_ServiceBindingType_LABEL E_State_ServiceBindingType = 1
 )
 
 // E_State_Type is a derived int64 type which is used to represent

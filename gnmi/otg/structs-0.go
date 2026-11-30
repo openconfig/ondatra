@@ -152,13 +152,15 @@ func Unmarshal(data []byte, destStruct ygot.GoStruct, opts ...ytypes.UnmarshalOp
 
 // BgpPeer represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer YANG schema element.
 type BgpPeer struct {
-	Counters              *BgpPeer_Counters                                                    `path:"state/counters" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
-	Ipv4MplsUnicastPrefix map[BgpPeer_Ipv4MplsUnicastPrefix_Key]*BgpPeer_Ipv4MplsUnicastPrefix `path:"ipv4-mpls-unicast-prefixes/ipv4-mpls-unicast-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
-	Ipv6MplsUnicastPrefix map[BgpPeer_Ipv6MplsUnicastPrefix_Key]*BgpPeer_Ipv6MplsUnicastPrefix `path:"ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
-	Name                  *string                                                              `path:"state/name|name" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"name" shadow-module:"open-traffic-generator-bgp"`
-	SessionState          E_BgpPeer_SessionState                                               `path:"state/session-state" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
-	UnicastIpv4Prefix     map[BgpPeer_UnicastIpv4Prefix_Key]*BgpPeer_UnicastIpv4Prefix         `path:"unicast-ipv4-prefixes/unicast-ipv4-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
-	UnicastIpv6Prefix     map[BgpPeer_UnicastIpv6Prefix_Key]*BgpPeer_UnicastIpv6Prefix         `path:"unicast-ipv6-prefixes/unicast-ipv6-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Counters                   *BgpPeer_Counters                                                    `path:"state/counters" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Ipv4MplsUnicastPrefix      map[BgpPeer_Ipv4MplsUnicastPrefix_Key]*BgpPeer_Ipv4MplsUnicastPrefix `path:"ipv4-mpls-unicast-prefixes/ipv4-mpls-unicast-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Ipv4MplsVpnUnicastPrefixes *BgpPeer_Ipv4MplsVpnUnicastPrefixes                                  `path:"ipv4-mpls-vpn-unicast-prefixes" module:"open-traffic-generator-bgp"`
+	Ipv6MplsUnicastPrefix      map[BgpPeer_Ipv6MplsUnicastPrefix_Key]*BgpPeer_Ipv6MplsUnicastPrefix `path:"ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Ipv6MplsVpnUnicastPrefixes *BgpPeer_Ipv6MplsVpnUnicastPrefixes                                  `path:"ipv6-mpls-vpn-unicast-prefixes" module:"open-traffic-generator-bgp"`
+	Name                       *string                                                              `path:"state/name|name" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"name" shadow-module:"open-traffic-generator-bgp"`
+	SessionState               E_BgpPeer_SessionState                                               `path:"state/session-state" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	UnicastIpv4Prefix          map[BgpPeer_UnicastIpv4Prefix_Key]*BgpPeer_UnicastIpv4Prefix         `path:"unicast-ipv4-prefixes/unicast-ipv4-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	UnicastIpv6Prefix          map[BgpPeer_UnicastIpv6Prefix_Key]*BgpPeer_UnicastIpv6Prefix         `path:"unicast-ipv6-prefixes/unicast-ipv6-prefix" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
 }
 
 // IsYANGGoStruct ensures that BgpPeer implements the yang.GoStruct
@@ -932,12 +934,52 @@ func (t *BgpPeer) GetOrCreateCounters() *BgpPeer_Counters {
 	return t.Counters
 }
 
+// GetOrCreateIpv4MplsVpnUnicastPrefixes retrieves the value of the Ipv4MplsVpnUnicastPrefixes field
+// or returns the existing field if it already exists.
+func (t *BgpPeer) GetOrCreateIpv4MplsVpnUnicastPrefixes() *BgpPeer_Ipv4MplsVpnUnicastPrefixes {
+	if t.Ipv4MplsVpnUnicastPrefixes != nil {
+		return t.Ipv4MplsVpnUnicastPrefixes
+	}
+	t.Ipv4MplsVpnUnicastPrefixes = &BgpPeer_Ipv4MplsVpnUnicastPrefixes{}
+	return t.Ipv4MplsVpnUnicastPrefixes
+}
+
+// GetOrCreateIpv6MplsVpnUnicastPrefixes retrieves the value of the Ipv6MplsVpnUnicastPrefixes field
+// or returns the existing field if it already exists.
+func (t *BgpPeer) GetOrCreateIpv6MplsVpnUnicastPrefixes() *BgpPeer_Ipv6MplsVpnUnicastPrefixes {
+	if t.Ipv6MplsVpnUnicastPrefixes != nil {
+		return t.Ipv6MplsVpnUnicastPrefixes
+	}
+	t.Ipv6MplsVpnUnicastPrefixes = &BgpPeer_Ipv6MplsVpnUnicastPrefixes{}
+	return t.Ipv6MplsVpnUnicastPrefixes
+}
+
 // GetCounters returns the value of the Counters struct pointer
 // from BgpPeer. If the receiver or the field Counters is nil, nil
 // is returned such that the Get* methods can be safely chained.
 func (t *BgpPeer) GetCounters() *BgpPeer_Counters {
 	if t != nil && t.Counters != nil {
 		return t.Counters
+	}
+	return nil
+}
+
+// GetIpv4MplsVpnUnicastPrefixes returns the value of the Ipv4MplsVpnUnicastPrefixes struct pointer
+// from BgpPeer. If the receiver or the field Ipv4MplsVpnUnicastPrefixes is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer) GetIpv4MplsVpnUnicastPrefixes() *BgpPeer_Ipv4MplsVpnUnicastPrefixes {
+	if t != nil && t.Ipv4MplsVpnUnicastPrefixes != nil {
+		return t.Ipv4MplsVpnUnicastPrefixes
+	}
+	return nil
+}
+
+// GetIpv6MplsVpnUnicastPrefixes returns the value of the Ipv6MplsVpnUnicastPrefixes struct pointer
+// from BgpPeer. If the receiver or the field Ipv6MplsVpnUnicastPrefixes is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer) GetIpv6MplsVpnUnicastPrefixes() *BgpPeer_Ipv6MplsVpnUnicastPrefixes {
+	if t != nil && t.Ipv6MplsVpnUnicastPrefixes != nil {
+		return t.Ipv6MplsVpnUnicastPrefixes
 	}
 	return nil
 }
@@ -995,6 +1037,8 @@ func (t *BgpPeer) PopulateDefaults() {
 	}
 	ygot.BuildEmptyTree(t)
 	t.Counters.PopulateDefaults()
+	t.Ipv4MplsVpnUnicastPrefixes.PopulateDefaults()
+	t.Ipv6MplsVpnUnicastPrefixes.PopulateDefaults()
 	for _, e := range t.Ipv4MplsUnicastPrefix {
 		e.PopulateDefaults()
 	}
@@ -3681,6 +3725,2744 @@ func (*BgpPeer_Ipv4MplsUnicastPrefix_Labels) ΛBelongingModule() string {
 	return "open-traffic-generator-bgp"
 }
 
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes struct {
+	Ipv4MplsVpnUnicastPrefixesType E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType           `path:"ipv4-mpls-vpn-unicast-prefixes_type" module:"open-traffic-generator-bgp"`
+	Vrf                            map[string]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf `path:"matched_vrf_routes/vrf" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes) IsYANGGoStruct() {}
+
+// NewVrf creates a new entry in the Vrf list of the
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes struct. The keys of the list are populated from the input
+// arguments.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) NewVrf(Name string) (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf, error) {
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf)
+	}
+
+	key := Name
+
+	// Ensure that this key has not already been used in the
+	// list. Keyed YANG lists do not allow duplicate keys to
+	// be created.
+	if _, ok := t.Vrf[key]; ok {
+		return nil, fmt.Errorf("duplicate key %v for list Vrf", key)
+	}
+
+	t.Vrf[key] = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf{
+		Name: &Name,
+	}
+
+	return t.Vrf[key], nil
+}
+
+// RenameVrf renames an entry in the list Vrf within
+// the BgpPeer_Ipv4MplsVpnUnicastPrefixes struct. The entry with key oldK is renamed to newK updating
+// the key within the value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) RenameVrf(oldK, newK string) error {
+	if _, ok := t.Vrf[newK]; ok {
+		return fmt.Errorf("key %v already exists in Vrf", newK)
+	}
+
+	e, ok := t.Vrf[oldK]
+	if !ok {
+		return fmt.Errorf("key %v not found in Vrf", oldK)
+	}
+	e.Name = &newK
+
+	t.Vrf[newK] = e
+	delete(t.Vrf, oldK)
+	return nil
+}
+
+// GetOrCreateVrfMap returns the list (map) from BgpPeer_Ipv4MplsVpnUnicastPrefixes.
+//
+// It initializes the field if not already initialized.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) GetOrCreateVrfMap() map[string]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf {
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf)
+	}
+	return t.Vrf
+}
+
+// GetOrCreateVrf retrieves the value with the specified keys from
+// the receiver BgpPeer_Ipv4MplsVpnUnicastPrefixes. If the entry does not exist, then it is created.
+// It returns the existing or new list member.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) GetOrCreateVrf(Name string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf {
+
+	key := Name
+
+	if v, ok := t.Vrf[key]; ok {
+		return v
+	}
+	// Panic if we receive an error, since we should have retrieved an existing
+	// list member. This allows chaining of GetOrCreate methods.
+	v, err := t.NewVrf(Name)
+	if err != nil {
+		panic(fmt.Sprintf("GetOrCreateVrf got unexpected error: %v", err))
+	}
+	return v
+}
+
+// GetVrf retrieves the value with the specified key from
+// the Vrf map field of BgpPeer_Ipv4MplsVpnUnicastPrefixes. If the receiver is nil, or
+// the specified key is not present in the list, nil is returned such that Get*
+// methods may be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) GetVrf(Name string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf {
+
+	if t == nil {
+		return nil
+	}
+
+	key := Name
+
+	if lm, ok := t.Vrf[key]; ok {
+		return lm
+	}
+	return nil
+}
+
+// DeleteVrf deletes the value with the specified keys from
+// the receiver BgpPeer_Ipv4MplsVpnUnicastPrefixes. If there is no such element, the function
+// is a no-op.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) DeleteVrf(Name string) {
+	key := Name
+
+	delete(t.Vrf, key)
+}
+
+// AppendVrf appends the supplied BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf struct to the
+// list Vrf of BgpPeer_Ipv4MplsVpnUnicastPrefixes. If the key value(s) specified in
+// the supplied BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf already exist in the list, an error is
+// returned.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) AppendVrf(v *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) error {
+	if v.Name == nil {
+		return fmt.Errorf("invalid nil key received for Name")
+	}
+
+	key := *v.Name
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf)
+	}
+
+	if _, ok := t.Vrf[key]; ok {
+		return fmt.Errorf("duplicate key for list Vrf %v", key)
+	}
+
+	t.Vrf[key] = v
+	return nil
+}
+
+// GetIpv4MplsVpnUnicastPrefixesType retrieves the value of the leaf Ipv4MplsVpnUnicastPrefixesType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Ipv4MplsVpnUnicastPrefixesType is set, it can
+// safely use t.GetIpv4MplsVpnUnicastPrefixesType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Ipv4MplsVpnUnicastPrefixesType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) GetIpv4MplsVpnUnicastPrefixesType() E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType {
+	if t == nil || t.Ipv4MplsVpnUnicastPrefixesType == 0 {
+		return 0
+	}
+	return t.Ipv4MplsVpnUnicastPrefixesType
+}
+
+// SetIpv4MplsVpnUnicastPrefixesType sets the value of the leaf Ipv4MplsVpnUnicastPrefixesType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) SetIpv4MplsVpnUnicastPrefixesType(v E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType) {
+	t.Ipv4MplsVpnUnicastPrefixesType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	for _, e := range t.Vrf {
+		e.PopulateDefaults()
+	}
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf struct {
+	Name  *string                                                                                            `path:"state/name|name" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"name" shadow-module:"open-traffic-generator-bgp"`
+	Route map[BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route `path:"route" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) IsYANGGoStruct() {}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key represents the key for list Route of element /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key struct {
+	RouteDistinguisher string                                    `path:"route-distinguisher"`
+	Address            string                                    `path:"address"`
+	PrefixLength       uint32                                    `path:"prefix-length"`
+	Origin             E_Ipv4MplsVpnUnicastPrefixes_Route_Origin `path:"origin"`
+	PathId             uint32                                    `path:"path-id"`
+}
+
+// IsYANGGoKeyStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key partially implements the
+// yang.GoKeyStruct interface. This allows functions that need to
+// handle this key struct to identify it as being generated by gogen.
+func (BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key) IsYANGGoKeyStruct() {}
+
+// ΛListKeyMap returns the values of the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key key struct.
+func (t BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key) ΛListKeyMap() (map[string]interface{}, error) {
+	return map[string]interface{}{
+		"route-distinguisher": t.RouteDistinguisher,
+		"address":             t.Address,
+		"prefix-length":       t.PrefixLength,
+		"origin":              t.Origin,
+		"path-id":             t.PathId,
+	}, nil
+}
+
+// NewRoute creates a new entry in the Route list of the
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf struct. The keys of the list are populated from the input
+// arguments.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) NewRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route, error) {
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+
+	key := BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	// Ensure that this key has not already been used in the
+	// list. Keyed YANG lists do not allow duplicate keys to
+	// be created.
+	if _, ok := t.Route[key]; ok {
+		return nil, fmt.Errorf("duplicate key %v for list Route", key)
+	}
+
+	t.Route[key] = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route{
+		RouteDistinguisher: &RouteDistinguisher,
+		Address:            &Address,
+		PrefixLength:       &PrefixLength,
+		Origin:             Origin,
+		PathId:             &PathId,
+	}
+
+	return t.Route[key], nil
+}
+
+// RenameRoute renames an entry in the list Route within
+// the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf struct. The entry with key oldK is renamed to newK updating
+// the key within the value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) RenameRoute(oldK, newK BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key) error {
+	if _, ok := t.Route[newK]; ok {
+		return fmt.Errorf("key %v already exists in Route", newK)
+	}
+
+	e, ok := t.Route[oldK]
+	if !ok {
+		return fmt.Errorf("key %v not found in Route", oldK)
+	}
+	e.RouteDistinguisher = &newK.RouteDistinguisher
+	e.Address = &newK.Address
+	e.PrefixLength = &newK.PrefixLength
+	e.Origin = newK.Origin
+	e.PathId = &newK.PathId
+
+	t.Route[newK] = e
+	delete(t.Route, oldK)
+	return nil
+}
+
+// GetOrCreateRouteMap returns the list (map) from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf.
+//
+// It initializes the field if not already initialized.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) GetOrCreateRouteMap() map[BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route {
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+	return t.Route
+}
+
+// GetOrCreateRoute retrieves the value with the specified keys from
+// the receiver BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf. If the entry does not exist, then it is created.
+// It returns the existing or new list member.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) GetOrCreateRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route {
+
+	key := BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	if v, ok := t.Route[key]; ok {
+		return v
+	}
+	// Panic if we receive an error, since we should have retrieved an existing
+	// list member. This allows chaining of GetOrCreate methods.
+	v, err := t.NewRoute(RouteDistinguisher, Address, PrefixLength, Origin, PathId)
+	if err != nil {
+		panic(fmt.Sprintf("GetOrCreateRoute got unexpected error: %v", err))
+	}
+	return v
+}
+
+// GetRoute retrieves the value with the specified key from
+// the Route map field of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf. If the receiver is nil, or
+// the specified key is not present in the list, nil is returned such that Get*
+// methods may be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) GetRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route {
+
+	if t == nil {
+		return nil
+	}
+
+	key := BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	if lm, ok := t.Route[key]; ok {
+		return lm
+	}
+	return nil
+}
+
+// DeleteRoute deletes the value with the specified keys from
+// the receiver BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf. If there is no such element, the function
+// is a no-op.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) DeleteRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) {
+	key := BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	delete(t.Route, key)
+}
+
+// AppendRoute appends the supplied BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route struct to the
+// list Route of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf. If the key value(s) specified in
+// the supplied BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route already exist in the list, an error is
+// returned.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) AppendRoute(v *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) error {
+	if v.RouteDistinguisher == nil {
+		return fmt.Errorf("invalid nil key for RouteDistinguisher")
+	}
+
+	if v.Address == nil {
+		return fmt.Errorf("invalid nil key for Address")
+	}
+
+	if v.PrefixLength == nil {
+		return fmt.Errorf("invalid nil key for PrefixLength")
+	}
+
+	if v.PathId == nil {
+		return fmt.Errorf("invalid nil key for PathId")
+	}
+
+	key := BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: *v.RouteDistinguisher,
+		Address:            *v.Address,
+		PrefixLength:       *v.PrefixLength,
+		Origin:             v.Origin,
+		PathId:             *v.PathId,
+	}
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+
+	if _, ok := t.Route[key]; ok {
+		return fmt.Errorf("duplicate key for list Route %v", key)
+	}
+
+	t.Route[key] = v
+	return nil
+}
+
+// GetName retrieves the value of the leaf Name from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Name is set, it can
+// safely use t.GetName() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Name == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) GetName() string {
+	if t == nil || t.Name == nil {
+		return ""
+	}
+	return *t.Name
+}
+
+// SetName sets the value of the leaf Name in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) SetName(v string) {
+	t.Name = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	for _, e := range t.Route {
+		e.PopulateDefaults()
+	}
+}
+
+// ΛListKeyMap returns the keys of the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf struct, which is a YANG list entry.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) ΛListKeyMap() (map[string]interface{}, error) {
+	if t.Name == nil {
+		return nil, fmt.Errorf("nil value for key Name")
+	}
+
+	return map[string]interface{}{
+		"name": *t.Name,
+	}, nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route struct {
+	Address                *string                                                           `path:"state/address|address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"address" shadow-module:"open-traffic-generator-bgp"`
+	AsPath                 []*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath            `path:"state/as-path" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Community              []*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community         `path:"state/community" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	ExtendedCommunity      []*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity `path:"state/extended-community" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Label                  BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union          `path:"state/label" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	LocalPreference        *uint32                                                           `path:"state/local-preference" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	MultiExitDiscriminator *uint32                                                           `path:"state/multi-exit-discriminator" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	NextHopIpv4Address     *string                                                           `path:"state/next-hop-ipv4-address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	NextHopIpv6Address     *string                                                           `path:"state/next-hop-ipv6-address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Origin                 E_Ipv4MplsVpnUnicastPrefixes_Route_Origin                         `path:"state/origin|origin" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"origin" shadow-module:"open-traffic-generator-bgp"`
+	PathId                 *uint32                                                           `path:"state/path-id|path-id" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"path-id" shadow-module:"open-traffic-generator-bgp"`
+	PrefixLength           *uint32                                                           `path:"state/prefix-length|prefix-length" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"prefix-length" shadow-module:"open-traffic-generator-bgp"`
+	RouteDistinguisher     *string                                                           `path:"state/route-distinguisher|route-distinguisher" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"route-distinguisher" shadow-module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) IsYANGGoStruct() {}
+
+// GetAddress retrieves the value of the leaf Address from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Address is set, it can
+// safely use t.GetAddress() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetAddress() string {
+	if t == nil || t.Address == nil {
+		return ""
+	}
+	return *t.Address
+}
+
+// GetLabel retrieves the value of the leaf Label from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Label is set, it can
+// safely use t.GetLabel() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Label == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetLabel() BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union {
+	if t == nil || t.Label == nil {
+		return nil
+	}
+	return t.Label
+}
+
+// GetLocalPreference retrieves the value of the leaf LocalPreference from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if LocalPreference is set, it can
+// safely use t.GetLocalPreference() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.LocalPreference == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetLocalPreference() uint32 {
+	if t == nil || t.LocalPreference == nil {
+		return 0
+	}
+	return *t.LocalPreference
+}
+
+// GetMultiExitDiscriminator retrieves the value of the leaf MultiExitDiscriminator from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if MultiExitDiscriminator is set, it can
+// safely use t.GetMultiExitDiscriminator() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.MultiExitDiscriminator == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetMultiExitDiscriminator() uint32 {
+	if t == nil || t.MultiExitDiscriminator == nil {
+		return 0
+	}
+	return *t.MultiExitDiscriminator
+}
+
+// GetNextHopIpv4Address retrieves the value of the leaf NextHopIpv4Address from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NextHopIpv4Address is set, it can
+// safely use t.GetNextHopIpv4Address() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NextHopIpv4Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetNextHopIpv4Address() string {
+	if t == nil || t.NextHopIpv4Address == nil {
+		return ""
+	}
+	return *t.NextHopIpv4Address
+}
+
+// GetNextHopIpv6Address retrieves the value of the leaf NextHopIpv6Address from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NextHopIpv6Address is set, it can
+// safely use t.GetNextHopIpv6Address() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NextHopIpv6Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetNextHopIpv6Address() string {
+	if t == nil || t.NextHopIpv6Address == nil {
+		return ""
+	}
+	return *t.NextHopIpv6Address
+}
+
+// GetOrigin retrieves the value of the leaf Origin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Origin is set, it can
+// safely use t.GetOrigin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Origin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetOrigin() E_Ipv4MplsVpnUnicastPrefixes_Route_Origin {
+	if t == nil || t.Origin == 0 {
+		return 0
+	}
+	return t.Origin
+}
+
+// GetPathId retrieves the value of the leaf PathId from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if PathId is set, it can
+// safely use t.GetPathId() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.PathId == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetPathId() uint32 {
+	if t == nil || t.PathId == nil {
+		return 0
+	}
+	return *t.PathId
+}
+
+// GetPrefixLength retrieves the value of the leaf PrefixLength from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if PrefixLength is set, it can
+// safely use t.GetPrefixLength() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.PrefixLength == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetPrefixLength() uint32 {
+	if t == nil || t.PrefixLength == nil {
+		return 0
+	}
+	return *t.PrefixLength
+}
+
+// GetRouteDistinguisher retrieves the value of the leaf RouteDistinguisher from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if RouteDistinguisher is set, it can
+// safely use t.GetRouteDistinguisher() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.RouteDistinguisher == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) GetRouteDistinguisher() string {
+	if t == nil || t.RouteDistinguisher == nil {
+		return ""
+	}
+	return *t.RouteDistinguisher
+}
+
+// SetAddress sets the value of the leaf Address in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetAddress(v string) {
+	t.Address = &v
+}
+
+// SetLabel sets the value of the leaf Label in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetLabel(v BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union) {
+	t.Label = v
+}
+
+// SetLocalPreference sets the value of the leaf LocalPreference in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetLocalPreference(v uint32) {
+	t.LocalPreference = &v
+}
+
+// SetMultiExitDiscriminator sets the value of the leaf MultiExitDiscriminator in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetMultiExitDiscriminator(v uint32) {
+	t.MultiExitDiscriminator = &v
+}
+
+// SetNextHopIpv4Address sets the value of the leaf NextHopIpv4Address in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetNextHopIpv4Address(v string) {
+	t.NextHopIpv4Address = &v
+}
+
+// SetNextHopIpv6Address sets the value of the leaf NextHopIpv6Address in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetNextHopIpv6Address(v string) {
+	t.NextHopIpv6Address = &v
+}
+
+// SetOrigin sets the value of the leaf Origin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetOrigin(v E_Ipv4MplsVpnUnicastPrefixes_Route_Origin) {
+	t.Origin = v
+}
+
+// SetPathId sets the value of the leaf PathId in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetPathId(v uint32) {
+	t.PathId = &v
+}
+
+// SetPrefixLength sets the value of the leaf PrefixLength in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetPrefixLength(v uint32) {
+	t.PrefixLength = &v
+}
+
+// SetRouteDistinguisher sets the value of the leaf RouteDistinguisher in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) SetRouteDistinguisher(v string) {
+	t.RouteDistinguisher = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	if t.PathId == nil {
+		var v uint32 = 0
+		t.PathId = &v
+	}
+	for _, e := range t.AsPath {
+		e.PopulateDefaults()
+	}
+	for _, e := range t.Community {
+		e.PopulateDefaults()
+	}
+	for _, e := range t.ExtendedCommunity {
+		e.PopulateDefaults()
+	}
+}
+
+// ΛListKeyMap returns the keys of the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route struct, which is a YANG list entry.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) ΛListKeyMap() (map[string]interface{}, error) {
+	if t.Address == nil {
+		return nil, fmt.Errorf("nil value for key Address")
+	}
+
+	if t.PathId == nil {
+		return nil, fmt.Errorf("nil value for key PathId")
+	}
+
+	if t.PrefixLength == nil {
+		return nil, fmt.Errorf("nil value for key PrefixLength")
+	}
+
+	if t.RouteDistinguisher == nil {
+		return nil, fmt.Errorf("nil value for key RouteDistinguisher")
+	}
+
+	return map[string]interface{}{
+		"address":             *t.Address,
+		"origin":              t.Origin,
+		"path-id":             *t.PathId,
+		"prefix-length":       *t.PrefixLength,
+		"route-distinguisher": *t.RouteDistinguisher,
+	}, nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath struct {
+	AsNumbers   []uint32            `path:"as_numbers" module:"open-traffic-generator-bgp"`
+	SegmentType E_State_SegmentType `path:"segment-type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) IsYANGGoStruct() {}
+
+// GetAsNumbers retrieves the value of the leaf AsNumbers from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if AsNumbers is set, it can
+// safely use t.GetAsNumbers() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.AsNumbers == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) GetAsNumbers() []uint32 {
+	if t == nil || t.AsNumbers == nil {
+		return nil
+	}
+	return t.AsNumbers
+}
+
+// GetSegmentType retrieves the value of the leaf SegmentType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if SegmentType is set, it can
+// safely use t.GetSegmentType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.SegmentType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) GetSegmentType() E_State_SegmentType {
+	if t == nil || t.SegmentType == 0 {
+		return 0
+	}
+	return t.SegmentType
+}
+
+// SetAsNumbers sets the value of the leaf AsNumbers in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) SetAsNumbers(v []uint32) {
+	t.AsNumbers = v
+}
+
+// SetSegmentType sets the value of the leaf SegmentType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) SetSegmentType(v E_State_SegmentType) {
+	t.SegmentType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community struct {
+	CommunityType  E_State_CommunityType `path:"community-type" module:"open-traffic-generator-bgp"`
+	CustomAsNumber *uint16               `path:"custom-as-number" module:"open-traffic-generator-bgp"`
+	CustomAsValue  *uint16               `path:"custom-as-value" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) IsYANGGoStruct() {}
+
+// GetCommunityType retrieves the value of the leaf CommunityType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CommunityType is set, it can
+// safely use t.GetCommunityType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CommunityType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCommunityType() E_State_CommunityType {
+	if t == nil || t.CommunityType == 0 {
+		return 0
+	}
+	return t.CommunityType
+}
+
+// GetCustomAsNumber retrieves the value of the leaf CustomAsNumber from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CustomAsNumber is set, it can
+// safely use t.GetCustomAsNumber() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CustomAsNumber == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCustomAsNumber() uint16 {
+	if t == nil || t.CustomAsNumber == nil {
+		return 0
+	}
+	return *t.CustomAsNumber
+}
+
+// GetCustomAsValue retrieves the value of the leaf CustomAsValue from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CustomAsValue is set, it can
+// safely use t.GetCustomAsValue() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CustomAsValue == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCustomAsValue() uint16 {
+	if t == nil || t.CustomAsValue == nil {
+		return 0
+	}
+	return *t.CustomAsValue
+}
+
+// SetCommunityType sets the value of the leaf CommunityType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCommunityType(v E_State_CommunityType) {
+	t.CommunityType = v
+}
+
+// SetCustomAsNumber sets the value of the leaf CustomAsNumber in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCustomAsNumber(v uint16) {
+	t.CustomAsNumber = &v
+}
+
+// SetCustomAsValue sets the value of the leaf CustomAsValue in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCustomAsValue(v uint16) {
+	t.CustomAsValue = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity struct {
+	Raw        *string                                                                    `path:"raw" module:"open-traffic-generator-bgp"`
+	Structured *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured `path:"structured" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) IsYANGGoStruct() {}
+
+// GetOrCreateStructured retrieves the value of the Structured field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetOrCreateStructured() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured {
+	if t.Structured != nil {
+		return t.Structured
+	}
+	t.Structured = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured{}
+	return t.Structured
+}
+
+// GetStructured returns the value of the Structured struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity. If the receiver or the field Structured is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetStructured() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured {
+	if t != nil && t.Structured != nil {
+		return t.Structured
+	}
+	return nil
+}
+
+// GetRaw retrieves the value of the leaf Raw from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Raw is set, it can
+// safely use t.GetRaw() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Raw == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetRaw() string {
+	if t == nil || t.Raw == nil {
+		return ""
+	}
+	return *t.Raw
+}
+
+// SetRaw sets the value of the leaf Raw in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) SetRaw(v string) {
+	t.Raw = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.Structured.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured struct {
+	BgpExtendedCommunityStructuredType E_ExtendedCommunity_BgpExtendedCommunityStructuredType                                                `path:"bgp-extended-community-structured_type" module:"open-traffic-generator-bgp"`
+	NonTransitive_2OctetAsType         *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType `path:"non_transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+	Transitive_2OctetAsType            *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType    `path:"transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+	Transitive_4OctetAsType            *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType    `path:"transitive_4octet_as_type" module:"open-traffic-generator-bgp"`
+	TransitiveIpv4AddressType          *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType  `path:"transitive_ipv4_address_type" module:"open-traffic-generator-bgp"`
+	TransitiveOpaqueType               *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType       `path:"transitive_opaque_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) IsYANGGoStruct() {}
+
+// GetOrCreateNonTransitive_2OctetAsType retrieves the value of the NonTransitive_2OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateNonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType {
+	if t.NonTransitive_2OctetAsType != nil {
+		return t.NonTransitive_2OctetAsType
+	}
+	t.NonTransitive_2OctetAsType = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType{}
+	return t.NonTransitive_2OctetAsType
+}
+
+// GetOrCreateTransitive_2OctetAsType retrieves the value of the Transitive_2OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType {
+	if t.Transitive_2OctetAsType != nil {
+		return t.Transitive_2OctetAsType
+	}
+	t.Transitive_2OctetAsType = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType{}
+	return t.Transitive_2OctetAsType
+}
+
+// GetOrCreateTransitive_4OctetAsType retrieves the value of the Transitive_4OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType {
+	if t.Transitive_4OctetAsType != nil {
+		return t.Transitive_4OctetAsType
+	}
+	t.Transitive_4OctetAsType = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType{}
+	return t.Transitive_4OctetAsType
+}
+
+// GetOrCreateTransitiveIpv4AddressType retrieves the value of the TransitiveIpv4AddressType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType {
+	if t.TransitiveIpv4AddressType != nil {
+		return t.TransitiveIpv4AddressType
+	}
+	t.TransitiveIpv4AddressType = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType{}
+	return t.TransitiveIpv4AddressType
+}
+
+// GetOrCreateTransitiveOpaqueType retrieves the value of the TransitiveOpaqueType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType {
+	if t.TransitiveOpaqueType != nil {
+		return t.TransitiveOpaqueType
+	}
+	t.TransitiveOpaqueType = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType{}
+	return t.TransitiveOpaqueType
+}
+
+// GetNonTransitive_2OctetAsType returns the value of the NonTransitive_2OctetAsType struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field NonTransitive_2OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetNonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType {
+	if t != nil && t.NonTransitive_2OctetAsType != nil {
+		return t.NonTransitive_2OctetAsType
+	}
+	return nil
+}
+
+// GetTransitive_2OctetAsType returns the value of the Transitive_2OctetAsType struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field Transitive_2OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType {
+	if t != nil && t.Transitive_2OctetAsType != nil {
+		return t.Transitive_2OctetAsType
+	}
+	return nil
+}
+
+// GetTransitive_4OctetAsType returns the value of the Transitive_4OctetAsType struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field Transitive_4OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType {
+	if t != nil && t.Transitive_4OctetAsType != nil {
+		return t.Transitive_4OctetAsType
+	}
+	return nil
+}
+
+// GetTransitiveIpv4AddressType returns the value of the TransitiveIpv4AddressType struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field TransitiveIpv4AddressType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType {
+	if t != nil && t.TransitiveIpv4AddressType != nil {
+		return t.TransitiveIpv4AddressType
+	}
+	return nil
+}
+
+// GetTransitiveOpaqueType returns the value of the TransitiveOpaqueType struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field TransitiveOpaqueType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType {
+	if t != nil && t.TransitiveOpaqueType != nil {
+		return t.TransitiveOpaqueType
+	}
+	return nil
+}
+
+// GetBgpExtendedCommunityStructuredType retrieves the value of the leaf BgpExtendedCommunityStructuredType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if BgpExtendedCommunityStructuredType is set, it can
+// safely use t.GetBgpExtendedCommunityStructuredType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.BgpExtendedCommunityStructuredType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetBgpExtendedCommunityStructuredType() E_ExtendedCommunity_BgpExtendedCommunityStructuredType {
+	if t == nil || t.BgpExtendedCommunityStructuredType == 0 {
+		return 0
+	}
+	return t.BgpExtendedCommunityStructuredType
+}
+
+// SetBgpExtendedCommunityStructuredType sets the value of the leaf BgpExtendedCommunityStructuredType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) SetBgpExtendedCommunityStructuredType(v E_ExtendedCommunity_BgpExtendedCommunityStructuredType) {
+	t.BgpExtendedCommunityStructuredType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.NonTransitive_2OctetAsType.PopulateDefaults()
+	t.Transitive_2OctetAsType.PopulateDefaults()
+	t.Transitive_4OctetAsType.PopulateDefaults()
+	t.TransitiveIpv4AddressType.PopulateDefaults()
+	t.TransitiveOpaqueType.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType struct {
+	LinkBandwidthSubtype       *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype `path:"link_bandwidth_subtype" module:"open-traffic-generator-bgp"`
+	NonTransitive_2OctetAsType E_Structured_NonTransitive_2OctetAsType                                                                                    `path:"non_transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateLinkBandwidthSubtype retrieves the value of the LinkBandwidthSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetOrCreateLinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype {
+	if t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	t.LinkBandwidthSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype{}
+	return t.LinkBandwidthSubtype
+}
+
+// GetLinkBandwidthSubtype returns the value of the LinkBandwidthSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType. If the receiver or the field LinkBandwidthSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetLinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype {
+	if t != nil && t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	return nil
+}
+
+// GetNonTransitive_2OctetAsType retrieves the value of the leaf NonTransitive_2OctetAsType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NonTransitive_2OctetAsType is set, it can
+// safely use t.GetNonTransitive_2OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NonTransitive_2OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetNonTransitive_2OctetAsType() E_Structured_NonTransitive_2OctetAsType {
+	if t == nil || t.NonTransitive_2OctetAsType == 0 {
+		return 0
+	}
+	return t.NonTransitive_2OctetAsType
+}
+
+// SetNonTransitive_2OctetAsType sets the value of the leaf NonTransitive_2OctetAsType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) SetNonTransitive_2OctetAsType(v E_Structured_NonTransitive_2OctetAsType) {
+	t.NonTransitive_2OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.LinkBandwidthSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype struct {
+	Bandwidth      Binary  `path:"bandwidth" module:"open-traffic-generator-bgp"`
+	Global_2ByteAs *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) IsYANGGoStruct() {
+}
+
+// GetBandwidth retrieves the value of the leaf Bandwidth from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Bandwidth is set, it can
+// safely use t.GetBandwidth() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Bandwidth == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) GetBandwidth() Binary {
+	if t == nil || t.Bandwidth == nil {
+		return nil
+	}
+	return t.Bandwidth
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// SetBandwidth sets the value of the leaf Bandwidth in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) SetBandwidth(v Binary) {
+	t.Bandwidth = v
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType struct {
+	RouteOriginSubtype        *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype        *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	TransitiveIpv4AddressType E_Structured_TransitiveIpv4AddressType                                                                                  `path:"transitive_ipv4_address_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) IsYANGGoStruct() {
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitiveIpv4AddressType retrieves the value of the leaf TransitiveIpv4AddressType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TransitiveIpv4AddressType is set, it can
+// safely use t.GetTransitiveIpv4AddressType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TransitiveIpv4AddressType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetTransitiveIpv4AddressType() E_Structured_TransitiveIpv4AddressType {
+	if t == nil || t.TransitiveIpv4AddressType == 0 {
+		return 0
+	}
+	return t.TransitiveIpv4AddressType
+}
+
+// SetTransitiveIpv4AddressType sets the value of the leaf TransitiveIpv4AddressType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) SetTransitiveIpv4AddressType(v E_Structured_TransitiveIpv4AddressType) {
+	t.TransitiveIpv4AddressType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype struct {
+	GlobalIpv4Admin  *string `path:"global_ipv4_admin" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobalIpv4Admin retrieves the value of the leaf GlobalIpv4Admin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if GlobalIpv4Admin is set, it can
+// safely use t.GetGlobalIpv4Admin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.GlobalIpv4Admin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) GetGlobalIpv4Admin() string {
+	if t == nil || t.GlobalIpv4Admin == nil {
+		return ""
+	}
+	return *t.GlobalIpv4Admin
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobalIpv4Admin sets the value of the leaf GlobalIpv4Admin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) SetGlobalIpv4Admin(v string) {
+	t.GlobalIpv4Admin = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype struct {
+	GlobalIpv4Admin  *string `path:"global_ipv4_admin" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobalIpv4Admin retrieves the value of the leaf GlobalIpv4Admin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if GlobalIpv4Admin is set, it can
+// safely use t.GetGlobalIpv4Admin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.GlobalIpv4Admin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) GetGlobalIpv4Admin() string {
+	if t == nil || t.GlobalIpv4Admin == nil {
+		return ""
+	}
+	return *t.GlobalIpv4Admin
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobalIpv4Admin sets the value of the leaf GlobalIpv4Admin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) SetGlobalIpv4Admin(v string) {
+	t.GlobalIpv4Admin = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType struct {
+	ColorSubtype         *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype         `path:"color_subtype" module:"open-traffic-generator-bgp"`
+	EncapsulationSubtype *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype `path:"encapsulation_subtype" module:"open-traffic-generator-bgp"`
+	TransitiveOpaqueType E_Structured_TransitiveOpaqueType                                                                                    `path:"transitive_opaque_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) IsYANGGoStruct() {
+}
+
+// GetOrCreateColorSubtype retrieves the value of the ColorSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetOrCreateColorSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype {
+	if t.ColorSubtype != nil {
+		return t.ColorSubtype
+	}
+	t.ColorSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype{}
+	return t.ColorSubtype
+}
+
+// GetOrCreateEncapsulationSubtype retrieves the value of the EncapsulationSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetOrCreateEncapsulationSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype {
+	if t.EncapsulationSubtype != nil {
+		return t.EncapsulationSubtype
+	}
+	t.EncapsulationSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype{}
+	return t.EncapsulationSubtype
+}
+
+// GetColorSubtype returns the value of the ColorSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType. If the receiver or the field ColorSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetColorSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype {
+	if t != nil && t.ColorSubtype != nil {
+		return t.ColorSubtype
+	}
+	return nil
+}
+
+// GetEncapsulationSubtype returns the value of the EncapsulationSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType. If the receiver or the field EncapsulationSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetEncapsulationSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype {
+	if t != nil && t.EncapsulationSubtype != nil {
+		return t.EncapsulationSubtype
+	}
+	return nil
+}
+
+// GetTransitiveOpaqueType retrieves the value of the leaf TransitiveOpaqueType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TransitiveOpaqueType is set, it can
+// safely use t.GetTransitiveOpaqueType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TransitiveOpaqueType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetTransitiveOpaqueType() E_Structured_TransitiveOpaqueType {
+	if t == nil || t.TransitiveOpaqueType == 0 {
+		return 0
+	}
+	return t.TransitiveOpaqueType
+}
+
+// SetTransitiveOpaqueType sets the value of the leaf TransitiveOpaqueType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) SetTransitiveOpaqueType(v E_Structured_TransitiveOpaqueType) {
+	t.TransitiveOpaqueType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.ColorSubtype.PopulateDefaults()
+	t.EncapsulationSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype struct {
+	Color *uint32 `path:"color" module:"open-traffic-generator-bgp"`
+	Flags *uint16 `path:"flags" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) IsYANGGoStruct() {
+}
+
+// GetColor retrieves the value of the leaf Color from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Color is set, it can
+// safely use t.GetColor() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Color == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) GetColor() uint32 {
+	if t == nil || t.Color == nil {
+		return 0
+	}
+	return *t.Color
+}
+
+// GetFlags retrieves the value of the leaf Flags from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Flags is set, it can
+// safely use t.GetFlags() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Flags == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) GetFlags() uint16 {
+	if t == nil || t.Flags == nil {
+		return 0
+	}
+	return *t.Flags
+}
+
+// SetColor sets the value of the leaf Color in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) SetColor(v uint32) {
+	t.Color = &v
+}
+
+// SetFlags sets the value of the leaf Flags in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) SetFlags(v uint16) {
+	t.Flags = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype struct {
+	Reserved   *uint32 `path:"reserved" module:"open-traffic-generator-bgp"`
+	TunnelType *uint16 `path:"tunnel_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) IsYANGGoStruct() {
+}
+
+// GetReserved retrieves the value of the leaf Reserved from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Reserved is set, it can
+// safely use t.GetReserved() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Reserved == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) GetReserved() uint32 {
+	if t == nil || t.Reserved == nil {
+		return 0
+	}
+	return *t.Reserved
+}
+
+// GetTunnelType retrieves the value of the leaf TunnelType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TunnelType is set, it can
+// safely use t.GetTunnelType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TunnelType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) GetTunnelType() uint16 {
+	if t == nil || t.TunnelType == nil {
+		return 0
+	}
+	return *t.TunnelType
+}
+
+// SetReserved sets the value of the leaf Reserved in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) SetReserved(v uint32) {
+	t.Reserved = &v
+}
+
+// SetTunnelType sets the value of the leaf TunnelType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) SetTunnelType(v uint16) {
+	t.TunnelType = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType struct {
+	LinkBandwidthSubtype    *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype `path:"link_bandwidth_subtype" module:"open-traffic-generator-bgp"`
+	RouteOriginSubtype      *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype   `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype      *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype   `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	Transitive_2OctetAsType E_Structured_Transitive_2OctetAsType                                                                                    `path:"transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateLinkBandwidthSubtype retrieves the value of the LinkBandwidthSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateLinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype {
+	if t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	t.LinkBandwidthSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype{}
+	return t.LinkBandwidthSubtype
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetLinkBandwidthSubtype returns the value of the LinkBandwidthSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field LinkBandwidthSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetLinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype {
+	if t != nil && t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	return nil
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitive_2OctetAsType retrieves the value of the leaf Transitive_2OctetAsType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Transitive_2OctetAsType is set, it can
+// safely use t.GetTransitive_2OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Transitive_2OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetTransitive_2OctetAsType() E_Structured_Transitive_2OctetAsType {
+	if t == nil || t.Transitive_2OctetAsType == 0 {
+		return 0
+	}
+	return t.Transitive_2OctetAsType
+}
+
+// SetTransitive_2OctetAsType sets the value of the leaf Transitive_2OctetAsType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) SetTransitive_2OctetAsType(v E_Structured_Transitive_2OctetAsType) {
+	t.Transitive_2OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.LinkBandwidthSubtype.PopulateDefaults()
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype struct {
+	Bandwidth      Binary  `path:"bandwidth" module:"open-traffic-generator-bgp"`
+	Global_2ByteAs *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) IsYANGGoStruct() {
+}
+
+// GetBandwidth retrieves the value of the leaf Bandwidth from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Bandwidth is set, it can
+// safely use t.GetBandwidth() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Bandwidth == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) GetBandwidth() Binary {
+	if t == nil || t.Bandwidth == nil {
+		return nil
+	}
+	return t.Bandwidth
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// SetBandwidth sets the value of the leaf Bandwidth in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) SetBandwidth(v Binary) {
+	t.Bandwidth = v
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype struct {
+	Global_2ByteAs   *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+	Local_4ByteAdmin *uint32 `path:"local_4byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// GetLocal_4ByteAdmin retrieves the value of the leaf Local_4ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_4ByteAdmin is set, it can
+// safely use t.GetLocal_4ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_4ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) GetLocal_4ByteAdmin() uint32 {
+	if t == nil || t.Local_4ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_4ByteAdmin
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// SetLocal_4ByteAdmin sets the value of the leaf Local_4ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) SetLocal_4ByteAdmin(v uint32) {
+	t.Local_4ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype struct {
+	Global_2ByteAs   *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+	Local_4ByteAdmin *uint32 `path:"local_4byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// GetLocal_4ByteAdmin retrieves the value of the leaf Local_4ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_4ByteAdmin is set, it can
+// safely use t.GetLocal_4ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_4ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) GetLocal_4ByteAdmin() uint32 {
+	if t == nil || t.Local_4ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_4ByteAdmin
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// SetLocal_4ByteAdmin sets the value of the leaf Local_4ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) SetLocal_4ByteAdmin(v uint32) {
+	t.Local_4ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType struct {
+	RouteOriginSubtype      *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype      *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	Transitive_4OctetAsType E_Structured_Transitive_4OctetAsType                                                                                  `path:"transitive_4octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetRouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetRouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitive_4OctetAsType retrieves the value of the leaf Transitive_4OctetAsType from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Transitive_4OctetAsType is set, it can
+// safely use t.GetTransitive_4OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Transitive_4OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetTransitive_4OctetAsType() E_Structured_Transitive_4OctetAsType {
+	if t == nil || t.Transitive_4OctetAsType == 0 {
+		return 0
+	}
+	return t.Transitive_4OctetAsType
+}
+
+// SetTransitive_4OctetAsType sets the value of the leaf Transitive_4OctetAsType in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) SetTransitive_4OctetAsType(v E_Structured_Transitive_4OctetAsType) {
+	t.Transitive_4OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype struct {
+	Global_4ByteAs   *uint32 `path:"global_4byte_as" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_4ByteAs retrieves the value of the leaf Global_4ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_4ByteAs is set, it can
+// safely use t.GetGlobal_4ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_4ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) GetGlobal_4ByteAs() uint32 {
+	if t == nil || t.Global_4ByteAs == nil {
+		return 0
+	}
+	return *t.Global_4ByteAs
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobal_4ByteAs sets the value of the leaf Global_4ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) SetGlobal_4ByteAs(v uint32) {
+	t.Global_4ByteAs = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype struct {
+	Global_4ByteAs   *uint32 `path:"global_4byte_as" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_4ByteAs retrieves the value of the leaf Global_4ByteAs from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_4ByteAs is set, it can
+// safely use t.GetGlobal_4ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_4ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) GetGlobal_4ByteAs() uint32 {
+	if t == nil || t.Global_4ByteAs == nil {
+		return 0
+	}
+	return *t.Global_4ByteAs
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobal_4ByteAs sets the value of the leaf Global_4ByteAs in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) SetGlobal_4ByteAs(v uint32) {
+	t.Global_4ByteAs = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype.
+func (*BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
 // BgpPeer_Ipv6MplsUnicastPrefix represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix YANG schema element.
 type BgpPeer_Ipv6MplsUnicastPrefix struct {
 	Address                *string                                            `path:"state/address|address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"address" shadow-module:"open-traffic-generator-bgp"`
@@ -5952,6 +8734,2833 @@ func (t *BgpPeer_Ipv6MplsUnicastPrefix_Labels) ΛEnumTypeMap() map[string][]refl
 // ΛBelongingModule returns the name of the module that defines the namespace
 // of BgpPeer_Ipv6MplsUnicastPrefix_Labels.
 func (*BgpPeer_Ipv6MplsUnicastPrefix_Labels) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes struct {
+	Ipv6MplsVpnUnicastPrefixesType E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType           `path:"ipv6-mpls-vpn-unicast-prefixes_type" module:"open-traffic-generator-bgp"`
+	Vrf                            map[string]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf `path:"matched_vrf_routes/vrf" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes) IsYANGGoStruct() {}
+
+// NewVrf creates a new entry in the Vrf list of the
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes struct. The keys of the list are populated from the input
+// arguments.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) NewVrf(Name string) (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf, error) {
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf)
+	}
+
+	key := Name
+
+	// Ensure that this key has not already been used in the
+	// list. Keyed YANG lists do not allow duplicate keys to
+	// be created.
+	if _, ok := t.Vrf[key]; ok {
+		return nil, fmt.Errorf("duplicate key %v for list Vrf", key)
+	}
+
+	t.Vrf[key] = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf{
+		Name: &Name,
+	}
+
+	return t.Vrf[key], nil
+}
+
+// RenameVrf renames an entry in the list Vrf within
+// the BgpPeer_Ipv6MplsVpnUnicastPrefixes struct. The entry with key oldK is renamed to newK updating
+// the key within the value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) RenameVrf(oldK, newK string) error {
+	if _, ok := t.Vrf[newK]; ok {
+		return fmt.Errorf("key %v already exists in Vrf", newK)
+	}
+
+	e, ok := t.Vrf[oldK]
+	if !ok {
+		return fmt.Errorf("key %v not found in Vrf", oldK)
+	}
+	e.Name = &newK
+
+	t.Vrf[newK] = e
+	delete(t.Vrf, oldK)
+	return nil
+}
+
+// GetOrCreateVrfMap returns the list (map) from BgpPeer_Ipv6MplsVpnUnicastPrefixes.
+//
+// It initializes the field if not already initialized.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) GetOrCreateVrfMap() map[string]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf {
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf)
+	}
+	return t.Vrf
+}
+
+// GetOrCreateVrf retrieves the value with the specified keys from
+// the receiver BgpPeer_Ipv6MplsVpnUnicastPrefixes. If the entry does not exist, then it is created.
+// It returns the existing or new list member.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) GetOrCreateVrf(Name string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf {
+
+	key := Name
+
+	if v, ok := t.Vrf[key]; ok {
+		return v
+	}
+	// Panic if we receive an error, since we should have retrieved an existing
+	// list member. This allows chaining of GetOrCreate methods.
+	v, err := t.NewVrf(Name)
+	if err != nil {
+		panic(fmt.Sprintf("GetOrCreateVrf got unexpected error: %v", err))
+	}
+	return v
+}
+
+// GetVrf retrieves the value with the specified key from
+// the Vrf map field of BgpPeer_Ipv6MplsVpnUnicastPrefixes. If the receiver is nil, or
+// the specified key is not present in the list, nil is returned such that Get*
+// methods may be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) GetVrf(Name string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf {
+
+	if t == nil {
+		return nil
+	}
+
+	key := Name
+
+	if lm, ok := t.Vrf[key]; ok {
+		return lm
+	}
+	return nil
+}
+
+// DeleteVrf deletes the value with the specified keys from
+// the receiver BgpPeer_Ipv6MplsVpnUnicastPrefixes. If there is no such element, the function
+// is a no-op.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) DeleteVrf(Name string) {
+	key := Name
+
+	delete(t.Vrf, key)
+}
+
+// AppendVrf appends the supplied BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf struct to the
+// list Vrf of BgpPeer_Ipv6MplsVpnUnicastPrefixes. If the key value(s) specified in
+// the supplied BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf already exist in the list, an error is
+// returned.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) AppendVrf(v *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) error {
+	if v.Name == nil {
+		return fmt.Errorf("invalid nil key received for Name")
+	}
+
+	key := *v.Name
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Vrf == nil {
+		t.Vrf = make(map[string]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf)
+	}
+
+	if _, ok := t.Vrf[key]; ok {
+		return fmt.Errorf("duplicate key for list Vrf %v", key)
+	}
+
+	t.Vrf[key] = v
+	return nil
+}
+
+// GetIpv6MplsVpnUnicastPrefixesType retrieves the value of the leaf Ipv6MplsVpnUnicastPrefixesType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Ipv6MplsVpnUnicastPrefixesType is set, it can
+// safely use t.GetIpv6MplsVpnUnicastPrefixesType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Ipv6MplsVpnUnicastPrefixesType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) GetIpv6MplsVpnUnicastPrefixesType() E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType {
+	if t == nil || t.Ipv6MplsVpnUnicastPrefixesType == 0 {
+		return 0
+	}
+	return t.Ipv6MplsVpnUnicastPrefixesType
+}
+
+// SetIpv6MplsVpnUnicastPrefixesType sets the value of the leaf Ipv6MplsVpnUnicastPrefixesType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) SetIpv6MplsVpnUnicastPrefixesType(v E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType) {
+	t.Ipv6MplsVpnUnicastPrefixesType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	for _, e := range t.Vrf {
+		e.PopulateDefaults()
+	}
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf struct {
+	Name  *string                                                                                            `path:"state/name|name" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"name" shadow-module:"open-traffic-generator-bgp"`
+	Route map[BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route `path:"route" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) IsYANGGoStruct() {}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key represents the key for list Route of element /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key struct {
+	RouteDistinguisher string                                    `path:"route-distinguisher"`
+	Address            string                                    `path:"address"`
+	PrefixLength       uint32                                    `path:"prefix-length"`
+	Origin             E_Ipv6MplsVpnUnicastPrefixes_Route_Origin `path:"origin"`
+	PathId             uint32                                    `path:"path-id"`
+}
+
+// IsYANGGoKeyStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key partially implements the
+// yang.GoKeyStruct interface. This allows functions that need to
+// handle this key struct to identify it as being generated by gogen.
+func (BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key) IsYANGGoKeyStruct() {}
+
+// ΛListKeyMap returns the values of the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key key struct.
+func (t BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key) ΛListKeyMap() (map[string]interface{}, error) {
+	return map[string]interface{}{
+		"route-distinguisher": t.RouteDistinguisher,
+		"address":             t.Address,
+		"prefix-length":       t.PrefixLength,
+		"origin":              t.Origin,
+		"path-id":             t.PathId,
+	}, nil
+}
+
+// NewRoute creates a new entry in the Route list of the
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf struct. The keys of the list are populated from the input
+// arguments.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) NewRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route, error) {
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+
+	key := BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	// Ensure that this key has not already been used in the
+	// list. Keyed YANG lists do not allow duplicate keys to
+	// be created.
+	if _, ok := t.Route[key]; ok {
+		return nil, fmt.Errorf("duplicate key %v for list Route", key)
+	}
+
+	t.Route[key] = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route{
+		RouteDistinguisher: &RouteDistinguisher,
+		Address:            &Address,
+		PrefixLength:       &PrefixLength,
+		Origin:             Origin,
+		PathId:             &PathId,
+	}
+
+	return t.Route[key], nil
+}
+
+// RenameRoute renames an entry in the list Route within
+// the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf struct. The entry with key oldK is renamed to newK updating
+// the key within the value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) RenameRoute(oldK, newK BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key) error {
+	if _, ok := t.Route[newK]; ok {
+		return fmt.Errorf("key %v already exists in Route", newK)
+	}
+
+	e, ok := t.Route[oldK]
+	if !ok {
+		return fmt.Errorf("key %v not found in Route", oldK)
+	}
+	e.RouteDistinguisher = &newK.RouteDistinguisher
+	e.Address = &newK.Address
+	e.PrefixLength = &newK.PrefixLength
+	e.Origin = newK.Origin
+	e.PathId = &newK.PathId
+
+	t.Route[newK] = e
+	delete(t.Route, oldK)
+	return nil
+}
+
+// GetOrCreateRouteMap returns the list (map) from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf.
+//
+// It initializes the field if not already initialized.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) GetOrCreateRouteMap() map[BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route {
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+	return t.Route
+}
+
+// GetOrCreateRoute retrieves the value with the specified keys from
+// the receiver BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf. If the entry does not exist, then it is created.
+// It returns the existing or new list member.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) GetOrCreateRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route {
+
+	key := BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	if v, ok := t.Route[key]; ok {
+		return v
+	}
+	// Panic if we receive an error, since we should have retrieved an existing
+	// list member. This allows chaining of GetOrCreate methods.
+	v, err := t.NewRoute(RouteDistinguisher, Address, PrefixLength, Origin, PathId)
+	if err != nil {
+		panic(fmt.Sprintf("GetOrCreateRoute got unexpected error: %v", err))
+	}
+	return v
+}
+
+// GetRoute retrieves the value with the specified key from
+// the Route map field of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf. If the receiver is nil, or
+// the specified key is not present in the list, nil is returned such that Get*
+// methods may be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) GetRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route {
+
+	if t == nil {
+		return nil
+	}
+
+	key := BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	if lm, ok := t.Route[key]; ok {
+		return lm
+	}
+	return nil
+}
+
+// DeleteRoute deletes the value with the specified keys from
+// the receiver BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf. If there is no such element, the function
+// is a no-op.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) DeleteRoute(RouteDistinguisher string, Address string, PrefixLength uint32, Origin E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) {
+	key := BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: RouteDistinguisher,
+		Address:            Address,
+		PrefixLength:       PrefixLength,
+		Origin:             Origin,
+		PathId:             PathId,
+	}
+
+	delete(t.Route, key)
+}
+
+// AppendRoute appends the supplied BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route struct to the
+// list Route of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf. If the key value(s) specified in
+// the supplied BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route already exist in the list, an error is
+// returned.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) AppendRoute(v *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) error {
+	if v.RouteDistinguisher == nil {
+		return fmt.Errorf("invalid nil key for RouteDistinguisher")
+	}
+
+	if v.Address == nil {
+		return fmt.Errorf("invalid nil key for Address")
+	}
+
+	if v.PrefixLength == nil {
+		return fmt.Errorf("invalid nil key for PrefixLength")
+	}
+
+	if v.PathId == nil {
+		return fmt.Errorf("invalid nil key for PathId")
+	}
+
+	key := BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key{
+		RouteDistinguisher: *v.RouteDistinguisher,
+		Address:            *v.Address,
+		PrefixLength:       *v.PrefixLength,
+		Origin:             v.Origin,
+		PathId:             *v.PathId,
+	}
+
+	// Initialise the list within the receiver struct if it has not already been
+	// created.
+	if t.Route == nil {
+		t.Route = make(map[BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Key]*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route)
+	}
+
+	if _, ok := t.Route[key]; ok {
+		return fmt.Errorf("duplicate key for list Route %v", key)
+	}
+
+	t.Route[key] = v
+	return nil
+}
+
+// GetName retrieves the value of the leaf Name from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Name is set, it can
+// safely use t.GetName() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Name == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) GetName() string {
+	if t == nil || t.Name == nil {
+		return ""
+	}
+	return *t.Name
+}
+
+// SetName sets the value of the leaf Name in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) SetName(v string) {
+	t.Name = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	for _, e := range t.Route {
+		e.PopulateDefaults()
+	}
+}
+
+// ΛListKeyMap returns the keys of the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf struct, which is a YANG list entry.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) ΛListKeyMap() (map[string]interface{}, error) {
+	if t.Name == nil {
+		return nil, fmt.Errorf("nil value for key Name")
+	}
+
+	return map[string]interface{}{
+		"name": *t.Name,
+	}, nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route struct {
+	Address                *string                                                           `path:"state/address|address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"address" shadow-module:"open-traffic-generator-bgp"`
+	AsPath                 []*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath            `path:"state/as-path" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Community              []*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community         `path:"state/community" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	ExtendedCommunity      []*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity `path:"state/extended-community" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	LocalPreference        *uint32                                                           `path:"state/local-preference" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	MultiExitDiscriminator *uint32                                                           `path:"state/multi-exit-discriminator" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	NextHopIpv4Address     *string                                                           `path:"state/next-hop-ipv4-address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	NextHopIpv6Address     *string                                                           `path:"state/next-hop-ipv6-address" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+	Origin                 E_Ipv6MplsVpnUnicastPrefixes_Route_Origin                         `path:"state/origin|origin" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"origin" shadow-module:"open-traffic-generator-bgp"`
+	PathId                 *uint32                                                           `path:"state/path-id|path-id" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"path-id" shadow-module:"open-traffic-generator-bgp"`
+	PrefixLength           *uint32                                                           `path:"state/prefix-length|prefix-length" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"prefix-length" shadow-module:"open-traffic-generator-bgp"`
+	RouteDistinguisher     *string                                                           `path:"state/route-distinguisher|route-distinguisher" module:"open-traffic-generator-bgp/open-traffic-generator-bgp|open-traffic-generator-bgp" shadow-path:"route-distinguisher" shadow-module:"open-traffic-generator-bgp"`
+	ServiceBinding         *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding      `path:"state/service-binding" module:"open-traffic-generator-bgp/open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) IsYANGGoStruct() {}
+
+// GetOrCreateServiceBinding retrieves the value of the ServiceBinding field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetOrCreateServiceBinding() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding {
+	if t.ServiceBinding != nil {
+		return t.ServiceBinding
+	}
+	t.ServiceBinding = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding{}
+	return t.ServiceBinding
+}
+
+// GetServiceBinding returns the value of the ServiceBinding struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route. If the receiver or the field ServiceBinding is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetServiceBinding() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding {
+	if t != nil && t.ServiceBinding != nil {
+		return t.ServiceBinding
+	}
+	return nil
+}
+
+// GetAddress retrieves the value of the leaf Address from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Address is set, it can
+// safely use t.GetAddress() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetAddress() string {
+	if t == nil || t.Address == nil {
+		return ""
+	}
+	return *t.Address
+}
+
+// GetLocalPreference retrieves the value of the leaf LocalPreference from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if LocalPreference is set, it can
+// safely use t.GetLocalPreference() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.LocalPreference == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetLocalPreference() uint32 {
+	if t == nil || t.LocalPreference == nil {
+		return 0
+	}
+	return *t.LocalPreference
+}
+
+// GetMultiExitDiscriminator retrieves the value of the leaf MultiExitDiscriminator from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if MultiExitDiscriminator is set, it can
+// safely use t.GetMultiExitDiscriminator() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.MultiExitDiscriminator == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetMultiExitDiscriminator() uint32 {
+	if t == nil || t.MultiExitDiscriminator == nil {
+		return 0
+	}
+	return *t.MultiExitDiscriminator
+}
+
+// GetNextHopIpv4Address retrieves the value of the leaf NextHopIpv4Address from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NextHopIpv4Address is set, it can
+// safely use t.GetNextHopIpv4Address() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NextHopIpv4Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetNextHopIpv4Address() string {
+	if t == nil || t.NextHopIpv4Address == nil {
+		return ""
+	}
+	return *t.NextHopIpv4Address
+}
+
+// GetNextHopIpv6Address retrieves the value of the leaf NextHopIpv6Address from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NextHopIpv6Address is set, it can
+// safely use t.GetNextHopIpv6Address() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NextHopIpv6Address == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetNextHopIpv6Address() string {
+	if t == nil || t.NextHopIpv6Address == nil {
+		return ""
+	}
+	return *t.NextHopIpv6Address
+}
+
+// GetOrigin retrieves the value of the leaf Origin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Origin is set, it can
+// safely use t.GetOrigin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Origin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetOrigin() E_Ipv6MplsVpnUnicastPrefixes_Route_Origin {
+	if t == nil || t.Origin == 0 {
+		return 0
+	}
+	return t.Origin
+}
+
+// GetPathId retrieves the value of the leaf PathId from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if PathId is set, it can
+// safely use t.GetPathId() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.PathId == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetPathId() uint32 {
+	if t == nil || t.PathId == nil {
+		return 0
+	}
+	return *t.PathId
+}
+
+// GetPrefixLength retrieves the value of the leaf PrefixLength from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if PrefixLength is set, it can
+// safely use t.GetPrefixLength() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.PrefixLength == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetPrefixLength() uint32 {
+	if t == nil || t.PrefixLength == nil {
+		return 0
+	}
+	return *t.PrefixLength
+}
+
+// GetRouteDistinguisher retrieves the value of the leaf RouteDistinguisher from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if RouteDistinguisher is set, it can
+// safely use t.GetRouteDistinguisher() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.RouteDistinguisher == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) GetRouteDistinguisher() string {
+	if t == nil || t.RouteDistinguisher == nil {
+		return ""
+	}
+	return *t.RouteDistinguisher
+}
+
+// SetAddress sets the value of the leaf Address in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetAddress(v string) {
+	t.Address = &v
+}
+
+// SetLocalPreference sets the value of the leaf LocalPreference in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetLocalPreference(v uint32) {
+	t.LocalPreference = &v
+}
+
+// SetMultiExitDiscriminator sets the value of the leaf MultiExitDiscriminator in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetMultiExitDiscriminator(v uint32) {
+	t.MultiExitDiscriminator = &v
+}
+
+// SetNextHopIpv4Address sets the value of the leaf NextHopIpv4Address in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetNextHopIpv4Address(v string) {
+	t.NextHopIpv4Address = &v
+}
+
+// SetNextHopIpv6Address sets the value of the leaf NextHopIpv6Address in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetNextHopIpv6Address(v string) {
+	t.NextHopIpv6Address = &v
+}
+
+// SetOrigin sets the value of the leaf Origin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetOrigin(v E_Ipv6MplsVpnUnicastPrefixes_Route_Origin) {
+	t.Origin = v
+}
+
+// SetPathId sets the value of the leaf PathId in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetPathId(v uint32) {
+	t.PathId = &v
+}
+
+// SetPrefixLength sets the value of the leaf PrefixLength in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetPrefixLength(v uint32) {
+	t.PrefixLength = &v
+}
+
+// SetRouteDistinguisher sets the value of the leaf RouteDistinguisher in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) SetRouteDistinguisher(v string) {
+	t.RouteDistinguisher = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	if t.PathId == nil {
+		var v uint32 = 0
+		t.PathId = &v
+	}
+	t.ServiceBinding.PopulateDefaults()
+	for _, e := range t.AsPath {
+		e.PopulateDefaults()
+	}
+	for _, e := range t.Community {
+		e.PopulateDefaults()
+	}
+	for _, e := range t.ExtendedCommunity {
+		e.PopulateDefaults()
+	}
+}
+
+// ΛListKeyMap returns the keys of the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route struct, which is a YANG list entry.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) ΛListKeyMap() (map[string]interface{}, error) {
+	if t.Address == nil {
+		return nil, fmt.Errorf("nil value for key Address")
+	}
+
+	if t.PathId == nil {
+		return nil, fmt.Errorf("nil value for key PathId")
+	}
+
+	if t.PrefixLength == nil {
+		return nil, fmt.Errorf("nil value for key PrefixLength")
+	}
+
+	if t.RouteDistinguisher == nil {
+		return nil, fmt.Errorf("nil value for key RouteDistinguisher")
+	}
+
+	return map[string]interface{}{
+		"address":             *t.Address,
+		"origin":              t.Origin,
+		"path-id":             *t.PathId,
+		"prefix-length":       *t.PrefixLength,
+		"route-distinguisher": *t.RouteDistinguisher,
+	}, nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath struct {
+	AsNumbers   []uint32            `path:"as_numbers" module:"open-traffic-generator-bgp"`
+	SegmentType E_State_SegmentType `path:"segment-type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) IsYANGGoStruct() {}
+
+// GetAsNumbers retrieves the value of the leaf AsNumbers from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if AsNumbers is set, it can
+// safely use t.GetAsNumbers() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.AsNumbers == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) GetAsNumbers() []uint32 {
+	if t == nil || t.AsNumbers == nil {
+		return nil
+	}
+	return t.AsNumbers
+}
+
+// GetSegmentType retrieves the value of the leaf SegmentType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if SegmentType is set, it can
+// safely use t.GetSegmentType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.SegmentType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) GetSegmentType() E_State_SegmentType {
+	if t == nil || t.SegmentType == 0 {
+		return 0
+	}
+	return t.SegmentType
+}
+
+// SetAsNumbers sets the value of the leaf AsNumbers in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) SetAsNumbers(v []uint32) {
+	t.AsNumbers = v
+}
+
+// SetSegmentType sets the value of the leaf SegmentType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) SetSegmentType(v E_State_SegmentType) {
+	t.SegmentType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community struct {
+	CommunityType  E_State_CommunityType `path:"community-type" module:"open-traffic-generator-bgp"`
+	CustomAsNumber *uint16               `path:"custom-as-number" module:"open-traffic-generator-bgp"`
+	CustomAsValue  *uint16               `path:"custom-as-value" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) IsYANGGoStruct() {}
+
+// GetCommunityType retrieves the value of the leaf CommunityType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CommunityType is set, it can
+// safely use t.GetCommunityType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CommunityType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCommunityType() E_State_CommunityType {
+	if t == nil || t.CommunityType == 0 {
+		return 0
+	}
+	return t.CommunityType
+}
+
+// GetCustomAsNumber retrieves the value of the leaf CustomAsNumber from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CustomAsNumber is set, it can
+// safely use t.GetCustomAsNumber() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CustomAsNumber == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCustomAsNumber() uint16 {
+	if t == nil || t.CustomAsNumber == nil {
+		return 0
+	}
+	return *t.CustomAsNumber
+}
+
+// GetCustomAsValue retrieves the value of the leaf CustomAsValue from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if CustomAsValue is set, it can
+// safely use t.GetCustomAsValue() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.CustomAsValue == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) GetCustomAsValue() uint16 {
+	if t == nil || t.CustomAsValue == nil {
+		return 0
+	}
+	return *t.CustomAsValue
+}
+
+// SetCommunityType sets the value of the leaf CommunityType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCommunityType(v E_State_CommunityType) {
+	t.CommunityType = v
+}
+
+// SetCustomAsNumber sets the value of the leaf CustomAsNumber in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCustomAsNumber(v uint16) {
+	t.CustomAsNumber = &v
+}
+
+// SetCustomAsValue sets the value of the leaf CustomAsValue in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) SetCustomAsValue(v uint16) {
+	t.CustomAsValue = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity struct {
+	Raw        *string                                                                    `path:"raw" module:"open-traffic-generator-bgp"`
+	Structured *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured `path:"structured" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) IsYANGGoStruct() {}
+
+// GetOrCreateStructured retrieves the value of the Structured field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetOrCreateStructured() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured {
+	if t.Structured != nil {
+		return t.Structured
+	}
+	t.Structured = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured{}
+	return t.Structured
+}
+
+// GetStructured returns the value of the Structured struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity. If the receiver or the field Structured is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetStructured() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured {
+	if t != nil && t.Structured != nil {
+		return t.Structured
+	}
+	return nil
+}
+
+// GetRaw retrieves the value of the leaf Raw from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Raw is set, it can
+// safely use t.GetRaw() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Raw == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) GetRaw() string {
+	if t == nil || t.Raw == nil {
+		return ""
+	}
+	return *t.Raw
+}
+
+// SetRaw sets the value of the leaf Raw in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) SetRaw(v string) {
+	t.Raw = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.Structured.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured struct {
+	BgpExtendedCommunityStructuredType E_ExtendedCommunity_BgpExtendedCommunityStructuredType                                                `path:"bgp-extended-community-structured_type" module:"open-traffic-generator-bgp"`
+	NonTransitive_2OctetAsType         *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType `path:"non_transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+	Transitive_2OctetAsType            *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType    `path:"transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+	Transitive_4OctetAsType            *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType    `path:"transitive_4octet_as_type" module:"open-traffic-generator-bgp"`
+	TransitiveIpv4AddressType          *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType  `path:"transitive_ipv4_address_type" module:"open-traffic-generator-bgp"`
+	TransitiveOpaqueType               *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType       `path:"transitive_opaque_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) IsYANGGoStruct() {}
+
+// GetOrCreateNonTransitive_2OctetAsType retrieves the value of the NonTransitive_2OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateNonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType {
+	if t.NonTransitive_2OctetAsType != nil {
+		return t.NonTransitive_2OctetAsType
+	}
+	t.NonTransitive_2OctetAsType = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType{}
+	return t.NonTransitive_2OctetAsType
+}
+
+// GetOrCreateTransitive_2OctetAsType retrieves the value of the Transitive_2OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType {
+	if t.Transitive_2OctetAsType != nil {
+		return t.Transitive_2OctetAsType
+	}
+	t.Transitive_2OctetAsType = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType{}
+	return t.Transitive_2OctetAsType
+}
+
+// GetOrCreateTransitive_4OctetAsType retrieves the value of the Transitive_4OctetAsType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType {
+	if t.Transitive_4OctetAsType != nil {
+		return t.Transitive_4OctetAsType
+	}
+	t.Transitive_4OctetAsType = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType{}
+	return t.Transitive_4OctetAsType
+}
+
+// GetOrCreateTransitiveIpv4AddressType retrieves the value of the TransitiveIpv4AddressType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType {
+	if t.TransitiveIpv4AddressType != nil {
+		return t.TransitiveIpv4AddressType
+	}
+	t.TransitiveIpv4AddressType = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType{}
+	return t.TransitiveIpv4AddressType
+}
+
+// GetOrCreateTransitiveOpaqueType retrieves the value of the TransitiveOpaqueType field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetOrCreateTransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType {
+	if t.TransitiveOpaqueType != nil {
+		return t.TransitiveOpaqueType
+	}
+	t.TransitiveOpaqueType = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType{}
+	return t.TransitiveOpaqueType
+}
+
+// GetNonTransitive_2OctetAsType returns the value of the NonTransitive_2OctetAsType struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field NonTransitive_2OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetNonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType {
+	if t != nil && t.NonTransitive_2OctetAsType != nil {
+		return t.NonTransitive_2OctetAsType
+	}
+	return nil
+}
+
+// GetTransitive_2OctetAsType returns the value of the Transitive_2OctetAsType struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field Transitive_2OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType {
+	if t != nil && t.Transitive_2OctetAsType != nil {
+		return t.Transitive_2OctetAsType
+	}
+	return nil
+}
+
+// GetTransitive_4OctetAsType returns the value of the Transitive_4OctetAsType struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field Transitive_4OctetAsType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType {
+	if t != nil && t.Transitive_4OctetAsType != nil {
+		return t.Transitive_4OctetAsType
+	}
+	return nil
+}
+
+// GetTransitiveIpv4AddressType returns the value of the TransitiveIpv4AddressType struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field TransitiveIpv4AddressType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType {
+	if t != nil && t.TransitiveIpv4AddressType != nil {
+		return t.TransitiveIpv4AddressType
+	}
+	return nil
+}
+
+// GetTransitiveOpaqueType returns the value of the TransitiveOpaqueType struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured. If the receiver or the field TransitiveOpaqueType is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetTransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType {
+	if t != nil && t.TransitiveOpaqueType != nil {
+		return t.TransitiveOpaqueType
+	}
+	return nil
+}
+
+// GetBgpExtendedCommunityStructuredType retrieves the value of the leaf BgpExtendedCommunityStructuredType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if BgpExtendedCommunityStructuredType is set, it can
+// safely use t.GetBgpExtendedCommunityStructuredType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.BgpExtendedCommunityStructuredType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) GetBgpExtendedCommunityStructuredType() E_ExtendedCommunity_BgpExtendedCommunityStructuredType {
+	if t == nil || t.BgpExtendedCommunityStructuredType == 0 {
+		return 0
+	}
+	return t.BgpExtendedCommunityStructuredType
+}
+
+// SetBgpExtendedCommunityStructuredType sets the value of the leaf BgpExtendedCommunityStructuredType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) SetBgpExtendedCommunityStructuredType(v E_ExtendedCommunity_BgpExtendedCommunityStructuredType) {
+	t.BgpExtendedCommunityStructuredType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.NonTransitive_2OctetAsType.PopulateDefaults()
+	t.Transitive_2OctetAsType.PopulateDefaults()
+	t.Transitive_4OctetAsType.PopulateDefaults()
+	t.TransitiveIpv4AddressType.PopulateDefaults()
+	t.TransitiveOpaqueType.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType struct {
+	LinkBandwidthSubtype       *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype `path:"link_bandwidth_subtype" module:"open-traffic-generator-bgp"`
+	NonTransitive_2OctetAsType E_Structured_NonTransitive_2OctetAsType                                                                                    `path:"non_transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateLinkBandwidthSubtype retrieves the value of the LinkBandwidthSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetOrCreateLinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype {
+	if t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	t.LinkBandwidthSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype{}
+	return t.LinkBandwidthSubtype
+}
+
+// GetLinkBandwidthSubtype returns the value of the LinkBandwidthSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType. If the receiver or the field LinkBandwidthSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetLinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype {
+	if t != nil && t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	return nil
+}
+
+// GetNonTransitive_2OctetAsType retrieves the value of the leaf NonTransitive_2OctetAsType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if NonTransitive_2OctetAsType is set, it can
+// safely use t.GetNonTransitive_2OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.NonTransitive_2OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) GetNonTransitive_2OctetAsType() E_Structured_NonTransitive_2OctetAsType {
+	if t == nil || t.NonTransitive_2OctetAsType == 0 {
+		return 0
+	}
+	return t.NonTransitive_2OctetAsType
+}
+
+// SetNonTransitive_2OctetAsType sets the value of the leaf NonTransitive_2OctetAsType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) SetNonTransitive_2OctetAsType(v E_Structured_NonTransitive_2OctetAsType) {
+	t.NonTransitive_2OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.LinkBandwidthSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype struct {
+	Bandwidth      Binary  `path:"bandwidth" module:"open-traffic-generator-bgp"`
+	Global_2ByteAs *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) IsYANGGoStruct() {
+}
+
+// GetBandwidth retrieves the value of the leaf Bandwidth from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Bandwidth is set, it can
+// safely use t.GetBandwidth() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Bandwidth == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) GetBandwidth() Binary {
+	if t == nil || t.Bandwidth == nil {
+		return nil
+	}
+	return t.Bandwidth
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// SetBandwidth sets the value of the leaf Bandwidth in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) SetBandwidth(v Binary) {
+	t.Bandwidth = v
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType struct {
+	RouteOriginSubtype        *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype        *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	TransitiveIpv4AddressType E_Structured_TransitiveIpv4AddressType                                                                                  `path:"transitive_ipv4_address_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) IsYANGGoStruct() {
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitiveIpv4AddressType retrieves the value of the leaf TransitiveIpv4AddressType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TransitiveIpv4AddressType is set, it can
+// safely use t.GetTransitiveIpv4AddressType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TransitiveIpv4AddressType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) GetTransitiveIpv4AddressType() E_Structured_TransitiveIpv4AddressType {
+	if t == nil || t.TransitiveIpv4AddressType == 0 {
+		return 0
+	}
+	return t.TransitiveIpv4AddressType
+}
+
+// SetTransitiveIpv4AddressType sets the value of the leaf TransitiveIpv4AddressType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) SetTransitiveIpv4AddressType(v E_Structured_TransitiveIpv4AddressType) {
+	t.TransitiveIpv4AddressType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype struct {
+	GlobalIpv4Admin  *string `path:"global_ipv4_admin" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobalIpv4Admin retrieves the value of the leaf GlobalIpv4Admin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if GlobalIpv4Admin is set, it can
+// safely use t.GetGlobalIpv4Admin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.GlobalIpv4Admin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) GetGlobalIpv4Admin() string {
+	if t == nil || t.GlobalIpv4Admin == nil {
+		return ""
+	}
+	return *t.GlobalIpv4Admin
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobalIpv4Admin sets the value of the leaf GlobalIpv4Admin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) SetGlobalIpv4Admin(v string) {
+	t.GlobalIpv4Admin = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype struct {
+	GlobalIpv4Admin  *string `path:"global_ipv4_admin" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobalIpv4Admin retrieves the value of the leaf GlobalIpv4Admin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if GlobalIpv4Admin is set, it can
+// safely use t.GetGlobalIpv4Admin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.GlobalIpv4Admin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) GetGlobalIpv4Admin() string {
+	if t == nil || t.GlobalIpv4Admin == nil {
+		return ""
+	}
+	return *t.GlobalIpv4Admin
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobalIpv4Admin sets the value of the leaf GlobalIpv4Admin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) SetGlobalIpv4Admin(v string) {
+	t.GlobalIpv4Admin = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType struct {
+	ColorSubtype         *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype         `path:"color_subtype" module:"open-traffic-generator-bgp"`
+	EncapsulationSubtype *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype `path:"encapsulation_subtype" module:"open-traffic-generator-bgp"`
+	TransitiveOpaqueType E_Structured_TransitiveOpaqueType                                                                                    `path:"transitive_opaque_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) IsYANGGoStruct() {
+}
+
+// GetOrCreateColorSubtype retrieves the value of the ColorSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetOrCreateColorSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype {
+	if t.ColorSubtype != nil {
+		return t.ColorSubtype
+	}
+	t.ColorSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype{}
+	return t.ColorSubtype
+}
+
+// GetOrCreateEncapsulationSubtype retrieves the value of the EncapsulationSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetOrCreateEncapsulationSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype {
+	if t.EncapsulationSubtype != nil {
+		return t.EncapsulationSubtype
+	}
+	t.EncapsulationSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype{}
+	return t.EncapsulationSubtype
+}
+
+// GetColorSubtype returns the value of the ColorSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType. If the receiver or the field ColorSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetColorSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype {
+	if t != nil && t.ColorSubtype != nil {
+		return t.ColorSubtype
+	}
+	return nil
+}
+
+// GetEncapsulationSubtype returns the value of the EncapsulationSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType. If the receiver or the field EncapsulationSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetEncapsulationSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype {
+	if t != nil && t.EncapsulationSubtype != nil {
+		return t.EncapsulationSubtype
+	}
+	return nil
+}
+
+// GetTransitiveOpaqueType retrieves the value of the leaf TransitiveOpaqueType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TransitiveOpaqueType is set, it can
+// safely use t.GetTransitiveOpaqueType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TransitiveOpaqueType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) GetTransitiveOpaqueType() E_Structured_TransitiveOpaqueType {
+	if t == nil || t.TransitiveOpaqueType == 0 {
+		return 0
+	}
+	return t.TransitiveOpaqueType
+}
+
+// SetTransitiveOpaqueType sets the value of the leaf TransitiveOpaqueType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) SetTransitiveOpaqueType(v E_Structured_TransitiveOpaqueType) {
+	t.TransitiveOpaqueType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.ColorSubtype.PopulateDefaults()
+	t.EncapsulationSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype struct {
+	Color *uint32 `path:"color" module:"open-traffic-generator-bgp"`
+	Flags *uint16 `path:"flags" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) IsYANGGoStruct() {
+}
+
+// GetColor retrieves the value of the leaf Color from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Color is set, it can
+// safely use t.GetColor() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Color == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) GetColor() uint32 {
+	if t == nil || t.Color == nil {
+		return 0
+	}
+	return *t.Color
+}
+
+// GetFlags retrieves the value of the leaf Flags from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Flags is set, it can
+// safely use t.GetFlags() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Flags == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) GetFlags() uint16 {
+	if t == nil || t.Flags == nil {
+		return 0
+	}
+	return *t.Flags
+}
+
+// SetColor sets the value of the leaf Color in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) SetColor(v uint32) {
+	t.Color = &v
+}
+
+// SetFlags sets the value of the leaf Flags in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) SetFlags(v uint16) {
+	t.Flags = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype struct {
+	Reserved   *uint32 `path:"reserved" module:"open-traffic-generator-bgp"`
+	TunnelType *uint16 `path:"tunnel_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) IsYANGGoStruct() {
+}
+
+// GetReserved retrieves the value of the leaf Reserved from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Reserved is set, it can
+// safely use t.GetReserved() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Reserved == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) GetReserved() uint32 {
+	if t == nil || t.Reserved == nil {
+		return 0
+	}
+	return *t.Reserved
+}
+
+// GetTunnelType retrieves the value of the leaf TunnelType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if TunnelType is set, it can
+// safely use t.GetTunnelType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.TunnelType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) GetTunnelType() uint16 {
+	if t == nil || t.TunnelType == nil {
+		return 0
+	}
+	return *t.TunnelType
+}
+
+// SetReserved sets the value of the leaf Reserved in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) SetReserved(v uint32) {
+	t.Reserved = &v
+}
+
+// SetTunnelType sets the value of the leaf TunnelType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) SetTunnelType(v uint16) {
+	t.TunnelType = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType struct {
+	LinkBandwidthSubtype    *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype `path:"link_bandwidth_subtype" module:"open-traffic-generator-bgp"`
+	RouteOriginSubtype      *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype   `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype      *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype   `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	Transitive_2OctetAsType E_Structured_Transitive_2OctetAsType                                                                                    `path:"transitive_2octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateLinkBandwidthSubtype retrieves the value of the LinkBandwidthSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateLinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype {
+	if t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	t.LinkBandwidthSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype{}
+	return t.LinkBandwidthSubtype
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetLinkBandwidthSubtype returns the value of the LinkBandwidthSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field LinkBandwidthSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetLinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype {
+	if t != nil && t.LinkBandwidthSubtype != nil {
+		return t.LinkBandwidthSubtype
+	}
+	return nil
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitive_2OctetAsType retrieves the value of the leaf Transitive_2OctetAsType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Transitive_2OctetAsType is set, it can
+// safely use t.GetTransitive_2OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Transitive_2OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) GetTransitive_2OctetAsType() E_Structured_Transitive_2OctetAsType {
+	if t == nil || t.Transitive_2OctetAsType == 0 {
+		return 0
+	}
+	return t.Transitive_2OctetAsType
+}
+
+// SetTransitive_2OctetAsType sets the value of the leaf Transitive_2OctetAsType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) SetTransitive_2OctetAsType(v E_Structured_Transitive_2OctetAsType) {
+	t.Transitive_2OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.LinkBandwidthSubtype.PopulateDefaults()
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype struct {
+	Bandwidth      Binary  `path:"bandwidth" module:"open-traffic-generator-bgp"`
+	Global_2ByteAs *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) IsYANGGoStruct() {
+}
+
+// GetBandwidth retrieves the value of the leaf Bandwidth from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Bandwidth is set, it can
+// safely use t.GetBandwidth() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Bandwidth == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) GetBandwidth() Binary {
+	if t == nil || t.Bandwidth == nil {
+		return nil
+	}
+	return t.Bandwidth
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// SetBandwidth sets the value of the leaf Bandwidth in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) SetBandwidth(v Binary) {
+	t.Bandwidth = v
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype struct {
+	Global_2ByteAs   *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+	Local_4ByteAdmin *uint32 `path:"local_4byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// GetLocal_4ByteAdmin retrieves the value of the leaf Local_4ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_4ByteAdmin is set, it can
+// safely use t.GetLocal_4ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_4ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) GetLocal_4ByteAdmin() uint32 {
+	if t == nil || t.Local_4ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_4ByteAdmin
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// SetLocal_4ByteAdmin sets the value of the leaf Local_4ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) SetLocal_4ByteAdmin(v uint32) {
+	t.Local_4ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype struct {
+	Global_2ByteAs   *uint16 `path:"global_2byte_as" module:"open-traffic-generator-bgp"`
+	Local_4ByteAdmin *uint32 `path:"local_4byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_2ByteAs retrieves the value of the leaf Global_2ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_2ByteAs is set, it can
+// safely use t.GetGlobal_2ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_2ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) GetGlobal_2ByteAs() uint16 {
+	if t == nil || t.Global_2ByteAs == nil {
+		return 0
+	}
+	return *t.Global_2ByteAs
+}
+
+// GetLocal_4ByteAdmin retrieves the value of the leaf Local_4ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_4ByteAdmin is set, it can
+// safely use t.GetLocal_4ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_4ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) GetLocal_4ByteAdmin() uint32 {
+	if t == nil || t.Local_4ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_4ByteAdmin
+}
+
+// SetGlobal_2ByteAs sets the value of the leaf Global_2ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) SetGlobal_2ByteAs(v uint16) {
+	t.Global_2ByteAs = &v
+}
+
+// SetLocal_4ByteAdmin sets the value of the leaf Local_4ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) SetLocal_4ByteAdmin(v uint32) {
+	t.Local_4ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType struct {
+	RouteOriginSubtype      *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype `path:"route_origin_subtype" module:"open-traffic-generator-bgp"`
+	RouteTargetSubtype      *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype `path:"route_target_subtype" module:"open-traffic-generator-bgp"`
+	Transitive_4OctetAsType E_Structured_Transitive_4OctetAsType                                                                                  `path:"transitive_4octet_as_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) IsYANGGoStruct() {
+}
+
+// GetOrCreateRouteOriginSubtype retrieves the value of the RouteOriginSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetOrCreateRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype {
+	if t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	t.RouteOriginSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype{}
+	return t.RouteOriginSubtype
+}
+
+// GetOrCreateRouteTargetSubtype retrieves the value of the RouteTargetSubtype field
+// or returns the existing field if it already exists.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetOrCreateRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype {
+	if t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	t.RouteTargetSubtype = &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype{}
+	return t.RouteTargetSubtype
+}
+
+// GetRouteOriginSubtype returns the value of the RouteOriginSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType. If the receiver or the field RouteOriginSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetRouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype {
+	if t != nil && t.RouteOriginSubtype != nil {
+		return t.RouteOriginSubtype
+	}
+	return nil
+}
+
+// GetRouteTargetSubtype returns the value of the RouteTargetSubtype struct pointer
+// from BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType. If the receiver or the field RouteTargetSubtype is nil, nil
+// is returned such that the Get* methods can be safely chained.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetRouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype {
+	if t != nil && t.RouteTargetSubtype != nil {
+		return t.RouteTargetSubtype
+	}
+	return nil
+}
+
+// GetTransitive_4OctetAsType retrieves the value of the leaf Transitive_4OctetAsType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Transitive_4OctetAsType is set, it can
+// safely use t.GetTransitive_4OctetAsType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Transitive_4OctetAsType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) GetTransitive_4OctetAsType() E_Structured_Transitive_4OctetAsType {
+	if t == nil || t.Transitive_4OctetAsType == 0 {
+		return 0
+	}
+	return t.Transitive_4OctetAsType
+}
+
+// SetTransitive_4OctetAsType sets the value of the leaf Transitive_4OctetAsType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) SetTransitive_4OctetAsType(v E_Structured_Transitive_4OctetAsType) {
+	t.Transitive_4OctetAsType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+	t.RouteOriginSubtype.PopulateDefaults()
+	t.RouteTargetSubtype.PopulateDefaults()
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype struct {
+	Global_4ByteAs   *uint32 `path:"global_4byte_as" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_4ByteAs retrieves the value of the leaf Global_4ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_4ByteAs is set, it can
+// safely use t.GetGlobal_4ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_4ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) GetGlobal_4ByteAs() uint32 {
+	if t == nil || t.Global_4ByteAs == nil {
+		return 0
+	}
+	return *t.Global_4ByteAs
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobal_4ByteAs sets the value of the leaf Global_4ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) SetGlobal_4ByteAs(v uint32) {
+	t.Global_4ByteAs = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype struct {
+	Global_4ByteAs   *uint32 `path:"global_4byte_as" module:"open-traffic-generator-bgp"`
+	Local_2ByteAdmin *uint16 `path:"local_2byte_admin" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) IsYANGGoStruct() {
+}
+
+// GetGlobal_4ByteAs retrieves the value of the leaf Global_4ByteAs from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Global_4ByteAs is set, it can
+// safely use t.GetGlobal_4ByteAs() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Global_4ByteAs == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) GetGlobal_4ByteAs() uint32 {
+	if t == nil || t.Global_4ByteAs == nil {
+		return 0
+	}
+	return *t.Global_4ByteAs
+}
+
+// GetLocal_2ByteAdmin retrieves the value of the leaf Local_2ByteAdmin from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Local_2ByteAdmin is set, it can
+// safely use t.GetLocal_2ByteAdmin() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Local_2ByteAdmin == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) GetLocal_2ByteAdmin() uint16 {
+	if t == nil || t.Local_2ByteAdmin == nil {
+		return 0
+	}
+	return *t.Local_2ByteAdmin
+}
+
+// SetGlobal_4ByteAs sets the value of the leaf Global_4ByteAs in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) SetGlobal_4ByteAs(v uint32) {
+	t.Global_4ByteAs = &v
+}
+
+// SetLocal_2ByteAdmin sets the value of the leaf Local_2ByteAdmin in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) SetLocal_2ByteAdmin(v uint16) {
+	t.Local_2ByteAdmin = &v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype) ΛBelongingModule() string {
+	return "open-traffic-generator-bgp"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding struct {
+	Label              BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union `path:"label" module:"open-traffic-generator-bgp"`
+	ServiceBindingType E_State_ServiceBindingType                                              `path:"service-binding_type" module:"open-traffic-generator-bgp"`
+}
+
+// IsYANGGoStruct ensures that BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding implements the yang.GoStruct
+// interface. This allows functions that need to handle this struct to
+// identify it as being generated by ygen.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) IsYANGGoStruct() {}
+
+// GetLabel retrieves the value of the leaf Label from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if Label is set, it can
+// safely use t.GetLabel() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.Label == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) GetLabel() BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union {
+	if t == nil || t.Label == nil {
+		return nil
+	}
+	return t.Label
+}
+
+// GetServiceBindingType retrieves the value of the leaf ServiceBindingType from the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding
+// struct. If the field is unset but has a default value in the YANG schema,
+// then the default value will be returned.
+// Caution should be exercised whilst using this method since when without a
+// default value, it will return the Go zero value if the field is explicitly
+// unset. If the caller explicitly does not care if ServiceBindingType is set, it can
+// safely use t.GetServiceBindingType() to retrieve the value. In the case that the
+// caller has different actions based on whether the leaf is set or unset, it
+// should use 'if t.ServiceBindingType == nil' before retrieving the leaf's value.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) GetServiceBindingType() E_State_ServiceBindingType {
+	if t == nil || t.ServiceBindingType == 0 {
+		return 0
+	}
+	return t.ServiceBindingType
+}
+
+// SetLabel sets the value of the leaf Label in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) SetLabel(v BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union) {
+	t.Label = v
+}
+
+// SetServiceBindingType sets the value of the leaf ServiceBindingType in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding
+// struct.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) SetServiceBindingType(v E_State_ServiceBindingType) {
+	t.ServiceBindingType = v
+}
+
+// PopulateDefaults recursively populates unset leaf fields in the BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding
+// with default values as specified in the YANG schema, instantiating any nil
+// container fields.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) PopulateDefaults() {
+	if t == nil {
+		return
+	}
+	ygot.BuildEmptyTree(t)
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) ΛValidate(opts ...ygot.ValidationOption) error {
+	if err := ytypes.Validate(SchemaTree["BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding"], t, opts...); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Validate validates s against the YANG schema corresponding to its type.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) Validate(opts ...ygot.ValidationOption) error {
+	return t.ΛValidate(opts...)
+}
+
+// ΛEnumTypeMap returns a map, keyed by YANG schema path, of the enumerated types
+// that are included in the generated code.
+func (t *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) ΛEnumTypeMap() map[string][]reflect.Type {
+	return ΛEnumTypes
+}
+
+// ΛBelongingModule returns the name of the module that defines the namespace
+// of BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding.
+func (*BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding) ΛBelongingModule() string {
 	return "open-traffic-generator-bgp"
 }
 

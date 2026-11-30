@@ -33,6 +33,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	gnmipb "github.com/openconfig/gnmi/proto/gnmi"
+	hgrpcpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 	hpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 	rpb "github.com/openconfig/ondatra/proxy/proto/reservation"
 )
@@ -418,7 +419,7 @@ func TestHTTPProxy(t *testing.T) {
 			if err != nil {
 				t.Fatalf("failed to dial proxy: %v", err)
 			}
-			c := hpb.NewHTTPOverGRPCClient(conn)
+			c := hgrpcpb.NewHTTPOverGRPCClient(conn)
 			got, err := c.HTTPRequest(context.Background(), tt.in)
 			if err != nil {
 				t.Fatalf("HTTPRequest error: %v", err)

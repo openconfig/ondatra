@@ -31,12 +31,13 @@ import (
 	"go.opencensus.io/stats"
 	"go.opencensus.io/tag"
 
+	hgrpcpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 	hpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 )
 
 // Service provides the HttpProxy RPC service definitions.
 type Service struct {
-	hpb.UnimplementedHTTPOverGRPCServer
+	hgrpcpb.UnimplementedHTTPOverGRPCServer
 	client HTTPDoer
 }
 

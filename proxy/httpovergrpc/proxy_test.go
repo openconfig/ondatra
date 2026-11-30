@@ -25,6 +25,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/openconfig/gnmi/errdiff"
+	hgrpcpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 	hpb "github.com/openconfig/ondatra/proxy/proto/httpovergrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/local"
@@ -160,13 +161,13 @@ func TestSendRequest(t *testing.T) {
 			}
 			service := New(WithClient(&http.Client{Transport: fakeServer}))
 			srv := grpc.NewServer(grpc.Creds(local.NewCredentials()))
-			hpb.RegisterHTTPOverGRPCServer(srv, service)
+			hgrpcpb.RegisterHTTPOverGRPCServer(srv, service)
 			addr := startServer(t, srv)
 			conn, err := grpc.DialContext(context.Background(), addr, grpc.WithTransportCredentials(local.NewCredentials()))
 			if err != nil {
 				t.Fatal(err)
 			}
-			c := hpb.NewHTTPOverGRPCClient(conn)
+			c := hgrpcpb.NewHTTPOverGRPCClient(conn)
 			resp, err := c.HTTPRequest(context.Background(), tt.req)
 			if s := errdiff.Check(err, tt.wantErr); s != "" {
 				t.Fatalf("HTTPRequest(%s) unexpected error: %s", tt.req, s)

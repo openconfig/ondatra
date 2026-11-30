@@ -484,6 +484,44 @@ func (n *BgpPeerPathAny) Ipv4MplsUnicastPrefix(Address string, PrefixLength uint
 	return ps
 }
 
+// Ipv4MplsVpnUnicastPrefixes (container): VPN-IPv4 (AFI 1, SAFI 128) MPLS unicast prefixes discovered from the
+// peer, reported grouped by the local VRF(s) they were imported into
+// via Route Target matching (RFC 4364 Section 4.3.1).
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes"
+func (n *BgpPeerPath) Ipv4MplsVpnUnicastPrefixes() *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixesPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Ipv4MplsVpnUnicastPrefixes (container): VPN-IPv4 (AFI 1, SAFI 128) MPLS unicast prefixes discovered from the
+// peer, reported grouped by the local VRF(s) they were imported into
+// via Route Target matching (RFC 4364 Section 4.3.1).
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes"
+func (n *BgpPeerPathAny) Ipv4MplsVpnUnicastPrefixes() *BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
 // Ipv6MplsUnicastPrefixAny (list): A list of BGP unicast IPv6 prefixes.
 //
 //	Defining module:      "open-traffic-generator-bgp"
@@ -584,6 +622,44 @@ func (n *BgpPeerPathAny) Ipv6MplsUnicastPrefix(Address string, PrefixLength uint
 		NodePath: ygnmi.NewNodePath(
 			[]string{"ipv6-mpls-unicast-prefixes", "ipv6-mpls-unicast-prefix"},
 			map[string]interface{}{"address": Address, "prefix-length": PrefixLength, "origin": Origin, "path-id": PathId},
+			n,
+		),
+	}
+	return ps
+}
+
+// Ipv6MplsVpnUnicastPrefixes (container): VPN-IPv6 (AFI 2, SAFI 128) MPLS unicast prefixes discovered from the
+// peer, reported grouped by the local VRF(s) they were imported into
+// via Route Target matching (RFC 4364 Section 4.3.1).
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes"
+func (n *BgpPeerPath) Ipv6MplsVpnUnicastPrefixes() *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixesPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Ipv6MplsVpnUnicastPrefixes (container): VPN-IPv6 (AFI 2, SAFI 128) MPLS unicast prefixes discovered from the
+// peer, reported grouped by the local VRF(s) they were imported into
+// via Route Target matching (RFC 4364 Section 4.3.1).
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes"
+func (n *BgpPeerPathAny) Ipv6MplsVpnUnicastPrefixes() *BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes"},
+			map[string]interface{}{},
 			n,
 		),
 	}
@@ -9945,6 +10021,8003 @@ func (n *BgpPeer_Ipv4MplsUnicastPrefix_LabelsPathAny) State() ygnmi.WildcardQuer
 	)
 }
 
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath) State() ygnmi.SingletonQuery[oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType] {
+	return ygnmi.NewSingletonQuery[oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes).Ipv4MplsVpnUnicastPrefixesType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePathAny) State() ygnmi.WildcardQuery[oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType] {
+	return ygnmi.NewWildcardQuery[oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_BgpPeer_Ipv4MplsVpnUnicastPrefixesType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes).Ipv4MplsVpnUnicastPrefixesType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixesPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixesPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Ipv4MplsVpnUnicastPrefixesType (leaf): Selects how VPN-IPv4 prefixes are reported. Currently the only
+// supported view groups them by matched local VRF.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath) Ipv4MplsVpnUnicastPrefixesType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Ipv4MplsVpnUnicastPrefixesType (leaf): Selects how VPN-IPv4 prefixes are reported. Currently the only
+// supported view groups them by matched local VRF.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv4-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/ipv4-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny) Ipv4MplsVpnUnicastPrefixesType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Ipv4MplsVpnUnicastPrefixesTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv4-mpls-vpn-unicast-prefixes_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// VrfAny (list): A single local VRF and the VPN-IPv4 routes imported into it.
+// The same VPN-IPv4 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath) VrfAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// VrfAny (list): A single local VRF and the VPN-IPv4 routes imported into it.
+// The same VPN-IPv4 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny) VrfAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// Vrf (list): A single local VRF and the VPN-IPv4 routes imported into it.
+// The same VPN-IPv4 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+//
+//	Name: string
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath) Vrf(Name string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": Name},
+			n,
+		),
+	}
+	return ps
+}
+
+// Vrf (list): A single local VRF and the VPN-IPv4 routes imported into it.
+// The same VPN-IPv4 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+//
+//	Name: string
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny) Vrf(Name string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": Name},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixesPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "name"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "name"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathMap represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathMap struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathMapAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathMapAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathMap) PathOriginName() string {
+	return "openconfig"
+}
+
+// Name (leaf): The name of the local VRF that imported these routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/*/name"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath) Name() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "name"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Name (leaf): The name of the local VRF that imported these routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/*/name"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny) Name() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_NamePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "name"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteAny (list): A VPN-IPv4 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath) RouteAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": "*", "address": "*", "prefix-length": "*", "origin": "*", "path-id": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteAny (list): A VPN-IPv4 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny) RouteAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": "*", "address": "*", "prefix-length": "*", "origin": "*", "path-id": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// WithRouteDistinguisher sets BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "route-distinguisher" to the specified value.
+// RouteDistinguisher: string
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithRouteDistinguisher(RouteDistinguisher string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "route-distinguisher", RouteDistinguisher)
+	return n
+}
+
+// WithAddress sets BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "address" to the specified value.
+// Address: string
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithAddress(Address string) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "address", Address)
+	return n
+}
+
+// WithPrefixLength sets BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "prefix-length" to the specified value.
+// PrefixLength: uint32
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithPrefixLength(PrefixLength uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "prefix-length", PrefixLength)
+	return n
+}
+
+// WithOrigin sets BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "origin" to the specified value.
+// Origin: oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithOrigin(Origin oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "origin", Origin)
+	return n
+}
+
+// WithPathId sets BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "path-id" to the specified value.
+// PathId: uint32
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithPathId(PathId uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "path-id", PathId)
+	return n
+}
+
+// Route (list): A VPN-IPv4 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+//
+//	RouteDistinguisher: string
+//	Address: string
+//	PrefixLength: uint32
+//	Origin: oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin
+//	PathId: uint32
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath) Route(RouteDistinguisher string, Address string, PrefixLength uint32, Origin oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": RouteDistinguisher, "address": Address, "prefix-length": PrefixLength, "origin": Origin, "path-id": PathId},
+			n,
+		),
+	}
+	return ps
+}
+
+// Route (list): A VPN-IPv4 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+//
+//	RouteDistinguisher: string
+//	Address: string
+//	PrefixLength: uint32
+//	Origin: oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin
+//	PathId: uint32
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny) Route(RouteDistinguisher string, Address string, PrefixLength uint32, Origin oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": RouteDistinguisher, "address": Address, "prefix-length": PrefixLength, "origin": Origin, "path-id": PathId},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_VrfPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "address"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "address"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath) State() ygnmi.SingletonQuery[oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union] {
+	return ygnmi.NewSingletonQuery[oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "label"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Label
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPathAny) State() ygnmi.WildcardQuery[oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union] {
+	return ygnmi.NewWildcardQuery[oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "label"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Label_Union, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Label
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).LocalPreference
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).LocalPreference
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).MultiExitDiscriminator
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).MultiExitDiscriminator
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv4Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv4Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv6Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv6Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) State() ygnmi.SingletonQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewSingletonQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny) State() ygnmi.WildcardQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewWildcardQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "origin"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) Config() ygnmi.ConfigQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewConfigQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "origin"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny) Config() ygnmi.WildcardQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewWildcardQuery[oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv4MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "path-id"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) Config() ygnmi.ConfigQuery[uint32] {
+	return ygnmi.NewConfigQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "path-id"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny) Config() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "prefix-length"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) Config() ygnmi.ConfigQuery[uint32] {
+	return ygnmi.NewConfigQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "prefix-length"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny) Config() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route-distinguisher"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route-distinguisher"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathMap represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathMap struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathMapAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathMapAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathMap) PathOriginName() string {
+	return "openconfig"
+}
+
+// Address (leaf): The IPv4 address.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Address (leaf): The IPv4 address.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// AsPathAny (list): Unkeyed list of AS PATH segments
+// This attribute identifies the autonomous systems through which routing information
+// carried in this UPDATE message has passed.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/as-path"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) AsPathAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "as-path"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// AsPathAny (list): Unkeyed list of AS PATH segments
+// This attribute identifies the autonomous systems through which routing information
+// carried in this UPDATE message has passed.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/as-path"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) AsPathAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "as-path"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// CommunityAny (list): Unkeyed list of optional community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) CommunityAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// CommunityAny (list): Unkeyed list of optional community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) CommunityAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ExtendedCommunityAny (list): Unkeyed list of optional extended community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/extended-community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) ExtendedCommunityAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "extended-community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ExtendedCommunityAny (list): Unkeyed list of optional extended community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/extended-community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) ExtendedCommunityAny() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "extended-community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Label (leaf): The single VPN dataplane MPLS label (RFC 4364 Section 3)
+// bound to this prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) Label() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "label"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Label (leaf): The single VPN dataplane MPLS label (RFC 4364 Section 3)
+// bound to this prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/label"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) Label() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LabelPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "label"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// LocalPreference (leaf): The local preference is a well-known attribute and the value is used for route selection. The route with the highest local preference value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) LocalPreference() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// LocalPreference (leaf): The local preference is a well-known attribute and the value is used for route selection. The route with the highest local preference value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) LocalPreference() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// MultiExitDiscriminator (leaf): The multi exit discriminator (MED) is an optional non-transitive attribute and the value is used for route selection. The route with the lowest MED value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) MultiExitDiscriminator() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// MultiExitDiscriminator (leaf): The multi exit discriminator (MED) is an optional non-transitive attribute and the value is used for route selection. The route with the lowest MED value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) MultiExitDiscriminator() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv4Address (leaf): The IPv4 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) NextHopIpv4Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv4Address (leaf): The IPv4 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) NextHopIpv4Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv6Address (leaf): The IPv6 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) NextHopIpv6Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv6Address (leaf): The IPv6 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) NextHopIpv6Address() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Origin (leaf): The origin of the prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/origin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) Origin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "origin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Origin (leaf): The origin of the prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/origin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) Origin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "origin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PathId (leaf): If the route is learned from a neighbor, the path-id
+// corresponds to the path-id for the route in the
+// corresponding adj-rib-in-post table.  If the route is
+// injected from another protocol, or the neighbor does not
+// support BGP add-paths, the path-id should be set
+// to zero, also the default value.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/path-id"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) PathId() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "path-id"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PathId (leaf): If the route is learned from a neighbor, the path-id
+// corresponds to the path-id for the route in the
+// corresponding adj-rib-in-post table.  If the route is
+// injected from another protocol, or the neighbor does not
+// support BGP add-paths, the path-id should be set
+// to zero, also the default value.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/path-id"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) PathId() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "path-id"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PrefixLength (leaf): The prefix length.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/prefix-length"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) PrefixLength() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "prefix-length"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PrefixLength (leaf): The prefix length.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/prefix-length"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) PrefixLength() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "prefix-length"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteDistinguisher (leaf): The route distinguisher (RFC 4364 Section 4.2) that the
+// prefix was received with.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/route-distinguisher"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) RouteDistinguisher() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "route-distinguisher"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteDistinguisher (leaf): The route distinguisher (RFC 4364 Section 4.2) that the
+// prefix was received with.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/route-distinguisher"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) RouteDistinguisher() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "route-distinguisher"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_RoutePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_AsPath",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_Community",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath) State() ygnmi.SingletonQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType] {
+	return ygnmi.NewSingletonQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured).BgpExtendedCommunityStructuredType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny) State() ygnmi.WildcardQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType] {
+	return ygnmi.NewWildcardQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured).BgpExtendedCommunityStructuredType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpExtendedCommunityStructuredType (leaf): The type of Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) BgpExtendedCommunityStructuredType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// BgpExtendedCommunityStructuredType (leaf): The type of Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) BgpExtendedCommunityStructuredType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (container): The Non-Transitive Two-Octet AS-Specific Extended Community is sent as type 0x40
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) NonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (container): The Non-Transitive Two-Octet AS-Specific Extended Community is sent as type 0x40
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) NonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (container): The Transitive Two-Octet AS-Specific Extended Community is sent as type 0x00
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) Transitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (container): The Transitive Two-Octet AS-Specific Extended Community is sent as type 0x00
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) Transitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (container): The Transitive Four-Octet AS-Specific Extended Community is sent as type 0x02
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) Transitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (container): The Transitive Four-Octet AS-Specific Extended Community is sent as type 0x02
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) Transitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (container): The Transitive IPv4 Address Specific Extended Community is sent as type 0x01
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) TransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (container): The Transitive IPv4 Address Specific Extended Community is sent as type 0x01
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) TransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (container): The Transitive Opaque Extended Community is sent as type 0x03
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) TransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (container): The Transitive Opaque Extended Community is sent as type 0x03
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) TransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_NonTransitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType).NonTransitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_NonTransitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType).NonTransitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) LinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) LinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (leaf): The type of Non-Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) NonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (leaf): The type of Non-Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) NonTransitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) State() ygnmi.SingletonQuery[float32] {
+	return ygnmi.NewSingletonQuery[float32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny) State() ygnmi.WildcardQuery[float32] {
+	return ygnmi.NewWildcardQuery[float32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) Bandwidth() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) Bandwidth() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveIpv4AddressType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType).TransitiveIpv4AddressType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveIpv4AddressType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType).TransitiveIpv4AddressType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (leaf): The type of Transitive IPv4 Address Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) TransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (leaf): The type of Transitive IPv4 Address Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) TransitiveIpv4AddressType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) GlobalIpv4Admin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) GlobalIpv4Admin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) GlobalIpv4Admin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) GlobalIpv4Admin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveOpaqueType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType).TransitiveOpaqueType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveOpaqueType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType).TransitiveOpaqueType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// ColorSubtype (container): The Color Community contains locally administrator defined 'color' value which is used in conjunction with
+// Encapsulation attribute to decide whether a data packet can be transmitted on a certain tunnel or not.
+// It is defined in RFC9012 and sent with sub-type as 0x0b.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) ColorSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ColorSubtype (container): The Color Community contains locally administrator defined 'color' value which is used in conjunction with
+// Encapsulation attribute to decide whether a data packet can be transmitted on a certain tunnel or not.
+// It is defined in RFC9012 and sent with sub-type as 0x0b.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) ColorSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// EncapsulationSubtype (container): This identifies the type of tunneling technology being signalled.
+// It is defined in RFC9012 and sent with sub-type as 0x0c.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "encapsulation_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) EncapsulationSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"encapsulation_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// EncapsulationSubtype (container): This identifies the type of tunneling technology being signalled.
+// It is defined in RFC9012 and sent with sub-type as 0x0c.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "encapsulation_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) EncapsulationSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"encapsulation_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (leaf): The type of Transitive Opaque Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) TransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (leaf): The type of Transitive Opaque Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) TransitiveOpaqueType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"color"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Color
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"color"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Color
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"flags"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Flags
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"flags"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Flags
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Color (leaf): he color value is user defined and configured locally and used to determine whether
+// a data packet can be transmitted on a certain tunnel or not in conjunction with the
+// Encapsulation attribute. It is defined in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) Color() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Color (leaf): he color value is user defined and configured locally and used to determine whether
+// a data packet can be transmitted on a certain tunnel or not in conjunction with the
+// Encapsulation attribute. It is defined in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) Color() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Flags (leaf): Two octet flag values.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) Flags() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"flags"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Flags (leaf): Two octet flag values.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) Flags() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"flags"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"reserved"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).Reserved
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"reserved"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).Reserved
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).TunnelType
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).TunnelType
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Reserved (leaf): Four bytes of reserved values. Normally set to 0 on transmit and ignored on receive.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) Reserved() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"reserved"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Reserved (leaf): Four bytes of reserved values. Normally set to 0 on transmit and ignored on receive.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) Reserved() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"reserved"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TunnelType (leaf): Identifies the type of tunneling technology being signalled.
+// Initially defined in RFC5512 and extended in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) TunnelType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TunnelType (leaf): Identifies the type of tunneling technology being signalled.
+// Initially defined in RFC5512 and extended in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) TunnelType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType).Transitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType).Transitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) LinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) LinkBandwidthSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (leaf): The type of Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) Transitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (leaf): The type of Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) Transitive_2OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) State() ygnmi.SingletonQuery[float32] {
+	return ygnmi.NewSingletonQuery[float32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny) State() ygnmi.WildcardQuery[float32] {
+	return ygnmi.NewWildcardQuery[float32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) Bandwidth() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) Bandwidth() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) Local_4ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) Local_4ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) Local_4ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) Local_4ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_4OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType).Transitive_4OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_4OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType).Transitive_4OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (leaf): The type of Transitive Four-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) Transitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (leaf): The type of Transitive Four-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) Transitive_4OctetAsType() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) Global_4ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) Global_4ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) Global_4ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) Global_4ByteAs() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv4-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv4MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
 // BgpPeer_Ipv6MplsUnicastPrefix_AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-unicast-prefixes/ipv6-mpls-unicast-prefix/state/address YANG schema element.
 type BgpPeer_Ipv6MplsUnicastPrefix_AddressPath struct {
 	*ygnmi.NodePath
@@ -16978,6 +25051,8243 @@ func (n *BgpPeer_Ipv6MplsUnicastPrefix_LabelsPath) State() ygnmi.SingletonQuery[
 func (n *BgpPeer_Ipv6MplsUnicastPrefix_LabelsPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsUnicastPrefix_Labels] {
 	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsUnicastPrefix_Labels](
 		"BgpPeer_Ipv6MplsUnicastPrefix_Labels",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath) State() ygnmi.SingletonQuery[oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType] {
+	return ygnmi.NewSingletonQuery[oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes).Ipv6MplsVpnUnicastPrefixesType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePathAny) State() ygnmi.WildcardQuery[oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType] {
+	return ygnmi.NewWildcardQuery[oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_BgpPeer_Ipv6MplsVpnUnicastPrefixesType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes).Ipv6MplsVpnUnicastPrefixesType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixesPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixesPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Ipv6MplsVpnUnicastPrefixesType (leaf): Selects how VPN-IPv6 prefixes are reported. Currently the only
+// supported view groups them by matched local VRF.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath) Ipv6MplsVpnUnicastPrefixesType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Ipv6MplsVpnUnicastPrefixesType (leaf): Selects how VPN-IPv6 prefixes are reported. Currently the only
+// supported view groups them by matched local VRF.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "ipv6-mpls-vpn-unicast-prefixes_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/ipv6-mpls-vpn-unicast-prefixes_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny) Ipv6MplsVpnUnicastPrefixesType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Ipv6MplsVpnUnicastPrefixesTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"ipv6-mpls-vpn-unicast-prefixes_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// VrfAny (list): A single local VRF and the VPN-IPv6 routes imported into it.
+// The same VPN-IPv6 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath) VrfAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// VrfAny (list): A single local VRF and the VPN-IPv6 routes imported into it.
+// The same VPN-IPv6 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny) VrfAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// Vrf (list): A single local VRF and the VPN-IPv6 routes imported into it.
+// The same VPN-IPv6 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+//
+//	Name: string
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath) Vrf(Name string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": Name},
+			n,
+		),
+	}
+	return ps
+}
+
+// Vrf (list): A single local VRF and the VPN-IPv6 routes imported into it.
+// The same VPN-IPv6 NLRI can be imported into more than one VRF,
+// in which case it appears under each matching VRF's routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "matched_vrf_routes/vrf"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf"
+//
+//	Name: string
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny) Vrf(Name string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"matched_vrf_routes", "vrf"},
+			map[string]interface{}{"name": Name},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixesPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/state/name"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "name"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "name"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"name"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf).Name
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathMap represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathMap struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathMapAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathMapAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathMap) PathOriginName() string {
+	return "openconfig"
+}
+
+// Name (leaf): The name of the local VRF that imported these routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/*/name"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath) Name() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "name"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Name (leaf): The name of the local VRF that imported these routes.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/name"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/*/name"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny) Name() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_NamePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "name"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteAny (list): A VPN-IPv6 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath) RouteAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": "*", "address": "*", "prefix-length": "*", "origin": "*", "path-id": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteAny (list): A VPN-IPv6 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny) RouteAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": "*", "address": "*", "prefix-length": "*", "origin": "*", "path-id": "*"},
+			n,
+		),
+	}
+	return ps
+}
+
+// WithRouteDistinguisher sets BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "route-distinguisher" to the specified value.
+// RouteDistinguisher: string
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithRouteDistinguisher(RouteDistinguisher string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "route-distinguisher", RouteDistinguisher)
+	return n
+}
+
+// WithAddress sets BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "address" to the specified value.
+// Address: string
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithAddress(Address string) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "address", Address)
+	return n
+}
+
+// WithPrefixLength sets BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "prefix-length" to the specified value.
+// PrefixLength: uint32
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithPrefixLength(PrefixLength uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "prefix-length", PrefixLength)
+	return n
+}
+
+// WithOrigin sets BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "origin" to the specified value.
+// Origin: oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithOrigin(Origin oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "origin", Origin)
+	return n
+}
+
+// WithPathId sets BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny's key "path-id" to the specified value.
+// PathId: uint32
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) WithPathId(PathId uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ygnmi.ModifyKey(n.NodePath, "path-id", PathId)
+	return n
+}
+
+// Route (list): A VPN-IPv6 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+//
+//	RouteDistinguisher: string
+//	Address: string
+//	PrefixLength: uint32
+//	Origin: oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin
+//	PathId: uint32
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath) Route(RouteDistinguisher string, Address string, PrefixLength uint32, Origin oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": RouteDistinguisher, "address": Address, "prefix-length": PrefixLength, "origin": Origin, "path-id": PathId},
+			n,
+		),
+	}
+	return ps
+}
+
+// Route (list): A VPN-IPv6 prefix imported into this VRF, with the path
+// attributes received for that NLRI.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route"
+//
+//	RouteDistinguisher: string
+//	Address: string
+//	PrefixLength: uint32
+//	Origin: oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin
+//	PathId: uint32
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny) Route(RouteDistinguisher string, Address string, PrefixLength uint32, Origin oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, PathId uint32) *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route"},
+			map[string]interface{}{"route-distinguisher": RouteDistinguisher, "address": Address, "prefix-length": PrefixLength, "origin": Origin, "path-id": PathId},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_VrfPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "address"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "address"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).LocalPreference
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).LocalPreference
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).MultiExitDiscriminator
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).MultiExitDiscriminator
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv4Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv4Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv6Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).NextHopIpv6Address
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) State() ygnmi.SingletonQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewSingletonQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/origin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny) State() ygnmi.WildcardQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewWildcardQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "origin"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath) Config() ygnmi.ConfigQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewConfigQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "origin"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny) Config() ygnmi.WildcardQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin] {
+	return ygnmi.NewWildcardQuery[oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"origin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Ipv6MplsVpnUnicastPrefixes_Route_Origin, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).Origin
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/path-id"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "path-id"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath) Config() ygnmi.ConfigQuery[uint32] {
+	return ygnmi.NewConfigQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "path-id"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny) Config() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"path-id"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PathId
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/prefix-length"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "prefix-length"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath) Config() ygnmi.ConfigQuery[uint32] {
+	return ygnmi.NewConfigQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "prefix-length"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny) Config() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"prefix-length"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).PrefixLength
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/route-distinguisher"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"state", "route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route-distinguisher"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath) Config() ygnmi.ConfigQuery[string] {
+	return ygnmi.NewConfigQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// Config returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route-distinguisher"
+//	Path from root:       ""
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny) Config() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		false,
+		true,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"route-distinguisher"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route).RouteDistinguisher
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct { return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route) },
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathMap represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathMap struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathMapAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathMapAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathMap) PathOriginName() string {
+	return "openconfig"
+}
+
+// Address (leaf): The IPv6 address.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Address (leaf): The IPv6 address.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// AsPathAny (list): Unkeyed list of AS PATH segments
+// This attribute identifies the autonomous systems through which routing information
+// carried in this UPDATE message has passed.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/as-path"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) AsPathAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "as-path"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// AsPathAny (list): Unkeyed list of AS PATH segments
+// This attribute identifies the autonomous systems through which routing information
+// carried in this UPDATE message has passed.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/as-path"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) AsPathAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "as-path"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// CommunityAny (list): Unkeyed list of optional community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) CommunityAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// CommunityAny (list): Unkeyed list of optional community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) CommunityAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ExtendedCommunityAny (list): Unkeyed list of optional extended community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/extended-community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) ExtendedCommunityAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "extended-community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ExtendedCommunityAny (list): Unkeyed list of optional extended community attributes present in the UPDATE message.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/extended-community"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) ExtendedCommunityAny() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "extended-community"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// LocalPreference (leaf): The local preference is a well-known attribute and the value is used for route selection. The route with the highest local preference value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) LocalPreference() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// LocalPreference (leaf): The local preference is a well-known attribute and the value is used for route selection. The route with the highest local preference value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/local-preference"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/local-preference"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) LocalPreference() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_LocalPreferencePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "local-preference"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// MultiExitDiscriminator (leaf): The multi exit discriminator (MED) is an optional non-transitive attribute and the value is used for route selection. The route with the lowest MED value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) MultiExitDiscriminator() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// MultiExitDiscriminator (leaf): The multi exit discriminator (MED) is an optional non-transitive attribute and the value is used for route selection. The route with the lowest MED value is preferred.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/multi-exit-discriminator"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/multi-exit-discriminator"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) MultiExitDiscriminator() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_MultiExitDiscriminatorPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "multi-exit-discriminator"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv4Address (leaf): The IPv4 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) NextHopIpv4Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv4Address (leaf): The IPv4 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv4-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv4-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) NextHopIpv4Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv4AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv4-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv6Address (leaf): The IPv6 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) NextHopIpv6Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NextHopIpv6Address (leaf): The IPv6 address of the egress interface.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/next-hop-ipv6-address"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/next-hop-ipv6-address"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) NextHopIpv6Address() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_NextHopIpv6AddressPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "next-hop-ipv6-address"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Origin (leaf): The origin of the prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/origin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) Origin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "origin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Origin (leaf): The origin of the prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/origin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/origin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) Origin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_OriginPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "origin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PathId (leaf): If the route is learned from a neighbor, the path-id
+// corresponds to the path-id for the route in the
+// corresponding adj-rib-in-post table.  If the route is
+// injected from another protocol, or the neighbor does not
+// support BGP add-paths, the path-id should be set
+// to zero, also the default value.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/path-id"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) PathId() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "path-id"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PathId (leaf): If the route is learned from a neighbor, the path-id
+// corresponds to the path-id for the route in the
+// corresponding adj-rib-in-post table.  If the route is
+// injected from another protocol, or the neighbor does not
+// support BGP add-paths, the path-id should be set
+// to zero, also the default value.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/path-id"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/path-id"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) PathId() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PathIdPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "path-id"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PrefixLength (leaf): The prefix length.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/prefix-length"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) PrefixLength() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "prefix-length"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// PrefixLength (leaf): The prefix length.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/prefix-length"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/prefix-length"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) PrefixLength() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_PrefixLengthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "prefix-length"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteDistinguisher (leaf): The route distinguisher (RFC 4364 Section 4.2) that the
+// prefix was received with.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/route-distinguisher"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) RouteDistinguisher() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "route-distinguisher"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// RouteDistinguisher (leaf): The route distinguisher (RFC 4364 Section 4.2) that the
+// prefix was received with.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "*/route-distinguisher"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/*/route-distinguisher"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) RouteDistinguisher() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_RouteDistinguisherPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"*", "route-distinguisher"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// ServiceBinding (container): The VPN dataplane binding received for this VPN-IPv6
+// prefix, mirroring the Bgp.L3vpn.V6ServiceBinding choice
+// on the configured route range.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/service-binding"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) ServiceBinding() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "service-binding"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ServiceBinding (container): The VPN dataplane binding received for this VPN-IPv6
+// prefix, mirroring the Bgp.L3vpn.V6ServiceBinding choice
+// on the configured route range.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "state/service-binding"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) ServiceBinding() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"state", "service-binding"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_RoutePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/as-path YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPathPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_AsPath",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_CommunityPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_Community",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunityPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath) State() ygnmi.SingletonQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType] {
+	return ygnmi.NewSingletonQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured).BgpExtendedCommunityStructuredType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny) State() ygnmi.WildcardQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType] {
+	return ygnmi.NewWildcardQuery[oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_ExtendedCommunity_BgpExtendedCommunityStructuredType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured).BgpExtendedCommunityStructuredType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// BgpExtendedCommunityStructuredType (leaf): The type of Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) BgpExtendedCommunityStructuredType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// BgpExtendedCommunityStructuredType (leaf): The type of Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bgp-extended-community-structured_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/bgp-extended-community-structured_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) BgpExtendedCommunityStructuredType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_BgpExtendedCommunityStructuredTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bgp-extended-community-structured_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (container): The Non-Transitive Two-Octet AS-Specific Extended Community is sent as type 0x40
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) NonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (container): The Non-Transitive Two-Octet AS-Specific Extended Community is sent as type 0x40
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) NonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (container): The Transitive Two-Octet AS-Specific Extended Community is sent as type 0x00
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) Transitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (container): The Transitive Two-Octet AS-Specific Extended Community is sent as type 0x00
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) Transitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (container): The Transitive Four-Octet AS-Specific Extended Community is sent as type 0x02
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) Transitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (container): The Transitive Four-Octet AS-Specific Extended Community is sent as type 0x02
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) Transitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (container): The Transitive IPv4 Address Specific Extended Community is sent as type 0x01
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) TransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (container): The Transitive IPv4 Address Specific Extended Community is sent as type 0x01
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) TransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (container): The Transitive Opaque Extended Community is sent as type 0x03
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) TransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (container): The Transitive Opaque Extended Community is sent as type 0x03
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) TransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_StructuredPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_NonTransitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType).NonTransitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_NonTransitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType).NonTransitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) LinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) LinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (leaf): The type of Non-Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) NonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// NonTransitive_2OctetAsType (leaf): The type of Non-Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "non_transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/non_transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) NonTransitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_NonTransitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"non_transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) State() ygnmi.SingletonQuery[float32] {
+	return ygnmi.NewSingletonQuery[float32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny) State() ygnmi.WildcardQuery[float32] {
+	return ygnmi.NewWildcardQuery[float32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) Bandwidth() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) Bandwidth() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/non_transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_NonTransitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveIpv4AddressType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType).TransitiveIpv4AddressType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveIpv4AddressType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType).TransitiveIpv4AddressType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (leaf): The type of Transitive IPv4 Address Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) TransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TransitiveIpv4AddressType (leaf): The type of Transitive IPv4 Address Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_ipv4_address_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/transitive_ipv4_address_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) TransitiveIpv4AddressType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_TransitiveIpv4AddressTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_ipv4_address_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) GlobalIpv4Admin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) GlobalIpv4Admin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_GlobalIpv4AdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath) State() ygnmi.SingletonQuery[string] {
+	return ygnmi.NewSingletonQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny) State() ygnmi.WildcardQuery[string] {
+	return ygnmi.NewWildcardQuery[string](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (string, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).GlobalIpv4Admin
+			if ret == nil {
+				var zero string
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) GlobalIpv4Admin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// GlobalIpv4Admin (leaf): An IPv4 unicast address assigned by one of the Internet registries.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_ipv4_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/global_ipv4_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) GlobalIpv4Admin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_GlobalIpv4AdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_ipv4_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the IP address carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_ipv4_address_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveIpv4AddressType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveOpaqueType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType).TransitiveOpaqueType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_TransitiveOpaqueType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType).TransitiveOpaqueType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// ColorSubtype (container): The Color Community contains locally administrator defined 'color' value which is used in conjunction with
+// Encapsulation attribute to decide whether a data packet can be transmitted on a certain tunnel or not.
+// It is defined in RFC9012 and sent with sub-type as 0x0b.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) ColorSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// ColorSubtype (container): The Color Community contains locally administrator defined 'color' value which is used in conjunction with
+// Encapsulation attribute to decide whether a data packet can be transmitted on a certain tunnel or not.
+// It is defined in RFC9012 and sent with sub-type as 0x0b.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) ColorSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// EncapsulationSubtype (container): This identifies the type of tunneling technology being signalled.
+// It is defined in RFC9012 and sent with sub-type as 0x0c.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "encapsulation_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) EncapsulationSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"encapsulation_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// EncapsulationSubtype (container): This identifies the type of tunneling technology being signalled.
+// It is defined in RFC9012 and sent with sub-type as 0x0c.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "encapsulation_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) EncapsulationSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"encapsulation_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (leaf): The type of Transitive Opaque Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) TransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TransitiveOpaqueType (leaf): The type of Transitive Opaque Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_opaque_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/transitive_opaque_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) TransitiveOpaqueType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_TransitiveOpaqueTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_opaque_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"color"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Color
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"color"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Color
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"flags"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Flags
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"flags"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype).Flags
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Color (leaf): he color value is user defined and configured locally and used to determine whether
+// a data packet can be transmitted on a certain tunnel or not in conjunction with the
+// Encapsulation attribute. It is defined in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) Color() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Color (leaf): he color value is user defined and configured locally and used to determine whether
+// a data packet can be transmitted on a certain tunnel or not in conjunction with the
+// Encapsulation attribute. It is defined in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "color"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/color"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) Color() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_ColorPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"color"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Flags (leaf): Two octet flag values.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) Flags() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"flags"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Flags (leaf): Two octet flag values.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "flags"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/color_subtype/flags"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) Flags() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype_FlagsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"flags"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_ColorSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"reserved"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).Reserved
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"reserved"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).Reserved
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).TunnelType
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype).TunnelType
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Reserved (leaf): Four bytes of reserved values. Normally set to 0 on transmit and ignored on receive.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) Reserved() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"reserved"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Reserved (leaf): Four bytes of reserved values. Normally set to 0 on transmit and ignored on receive.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "reserved"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/reserved"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) Reserved() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_ReservedPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"reserved"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TunnelType (leaf): Identifies the type of tunneling technology being signalled.
+// Initially defined in RFC5512 and extended in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) TunnelType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// TunnelType (leaf): Identifies the type of tunneling technology being signalled.
+// Initially defined in RFC5512 and extended in RFC9012.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "tunnel_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_opaque_type/encapsulation_subtype/tunnel_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) TunnelType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype_TunnelTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"tunnel_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_TransitiveOpaqueType_EncapsulationSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType).Transitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_2OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType).Transitive_2OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) LinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// LinkBandwidthSubtype (container): The Link Bandwidth Extended Community attribute is defined in draft-ietf-idr-link-bandwidth. (https://datatracker.ietf.org/doc/draft-ietf-idr-link-bandwidth) It is sent with sub-type as 0x04.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "link_bandwidth_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) LinkBandwidthSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"link_bandwidth_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (leaf): The type of Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) Transitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Transitive_2OctetAsType (leaf): The type of Transitive Two-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_2octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/transitive_2octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) Transitive_2OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_Transitive_2OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_2octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath) State() ygnmi.SingletonQuery[float32] {
+	return ygnmi.NewSingletonQuery[float32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny) State() ygnmi.WildcardQuery[float32] {
+	return ygnmi.NewWildcardQuery[float32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (float32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Bandwidth
+			v := reflect.ValueOf(ret)
+			return ygot.BinaryToFloat32(ret), v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) Bandwidth() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Bandwidth (leaf): Bandwidth of the link in bytes per second. ( 1 Kbps is 1000 bytes per second and 1 Mbps is 1000 Kbps per second )
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "bandwidth"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/bandwidth"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) Bandwidth() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_BandwidthPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"bandwidth"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The value of the Global Administrator subfield should represent the Autonomous System
+// of the router that attaches the Link Bandwidth Community.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/link_bandwidth_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_LinkBandwidthSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) Local_4ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_origin_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) Local_4ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype_Local_4ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Global_2ByteAs
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype).Local_4ByteAdmin
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_2ByteAs (leaf): The two octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_2byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/global_2byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) Global_2ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Global_2ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_2byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) Local_4ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_4ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space
+// that is administered by the organization to which the Autonomous System number
+// carried in the Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_4byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_2octet_as_type/route_target_subtype/local_4byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) Local_4ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype_Local_4ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_4byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_2OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath) State() ygnmi.SingletonQuery[oc.E_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewSingletonQuery[oc.E_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_4OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType).Transitive_4OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny) State() ygnmi.WildcardQuery[oc.E_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewWildcardQuery[oc.E_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_Structured_Transitive_4OctetAsType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType).Transitive_4OctetAsType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteOriginSubtype (container): The Route Origin Community identifies one or more routers that inject a set of routes (that carry this Community)
+// into BGP. It is sent with sub-type as 0x03.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_origin_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) RouteOriginSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_origin_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// RouteTargetSubtype (container): The Route Target Community identifies one or more routers that may receive a set of routes (that carry this Community)
+// carried by BGP. It is sent with sub-type as 0x02.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "route_target_subtype"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) RouteTargetSubtype() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"route_target_subtype"},
+			map[string]interface{}{},
+			n,
+		),
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (leaf): The type of Transitive Four-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) Transitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Transitive_4OctetAsType (leaf): The type of Transitive Four-Octet AS-Specific Extended Community
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "transitive_4octet_as_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/transitive_4octet_as_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) Transitive_4OctetAsType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_Transitive_4OctetAsTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"transitive_4octet_as_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsTypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) Global_4ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) Global_4ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Global_4ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_origin_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteOriginSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath) State() ygnmi.SingletonQuery[uint32] {
+	return ygnmi.NewSingletonQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny) State() ygnmi.WildcardQuery[uint32] {
+	return ygnmi.NewWildcardQuery[uint32](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint32, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Global_4ByteAs
+			if ret == nil {
+				var zero uint32
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath) State() ygnmi.SingletonQuery[uint16] {
+	return ygnmi.NewSingletonQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny) State() ygnmi.WildcardQuery[uint16] {
+	return ygnmi.NewWildcardQuery[uint16](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		true,
+		true,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (uint16, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype).Local_2ByteAdmin
+			if ret == nil {
+				var zero uint16
+				return zero, false
+			}
+			return *ret, true
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) Global_4ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Global_4ByteAs (leaf): The four octet IANA assigned AS value assigned to the Autonomous System.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "global_4byte_as"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/global_4byte_as"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) Global_4ByteAs() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Global_4ByteAsPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"global_4byte_as"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Local_2ByteAdmin (leaf): The Local Administrator sub-field contains a number from a numbering space that is
+// administered by the organization to which the Autonomous System number carried in the
+// Global Administrator sub-field has been assigned by an appropriate authority.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "local_2byte_admin"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/extended-community/structured/transitive_4octet_as_type/route_target_subtype/local_2byte_admin"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) Local_2ByteAdmin() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype_Local_2ByteAdminPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"local_2byte_admin"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtypePathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ExtendedCommunity_Structured_Transitive_4OctetAsType_RouteTargetSubtype",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath) State() ygnmi.SingletonQuery[oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union] {
+	return ygnmi.NewSingletonQuery[oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"label"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding).Label
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPathAny) State() ygnmi.WildcardQuery[oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union] {
+	return ygnmi.NewWildcardQuery[oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"label"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_Label_Union, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding).Label
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePathAny struct {
+	*ygnmi.NodePath
+	parent ygnmi.PathStruct
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath) PathOriginName() string {
+	return ""
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "service-binding_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath) State() ygnmi.SingletonQuery[oc.E_State_ServiceBindingType] {
+	return ygnmi.NewSingletonQuery[oc.E_State_ServiceBindingType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"service-binding_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_State_ServiceBindingType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding).ServiceBindingType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "service-binding_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePathAny) State() ygnmi.WildcardQuery[oc.E_State_ServiceBindingType] {
+	return ygnmi.NewWildcardQuery[oc.E_State_ServiceBindingType](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
+		true,
+		false,
+		true,
+		false,
+		true,
+		false,
+		ygnmi.NewNodePath(
+			[]string{"service-binding_type"},
+			nil,
+			n.parent,
+		),
+		func(gs ygot.ValidatedGoStruct) (oc.E_State_ServiceBindingType, bool) {
+			ret := gs.(*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding).ServiceBindingType
+			v := reflect.ValueOf(ret)
+			return ret, v.IsValid() && !v.IsZero()
+		},
+		func() ygot.ValidatedGoStruct {
+			return new(oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding)
+		},
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath represents the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath struct {
+	*ygnmi.NodePath
+}
+
+// BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny represents the wildcard version of the /open-traffic-generator-bgp/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding YANG schema element.
+type BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny struct {
+	*ygnmi.NodePath
+}
+
+// PathOrigin returns the name of the origin for the path object.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath) PathOriginName() string {
+	return "openconfig"
+}
+
+// Label (leaf): The single VPN dataplane MPLS label (RFC 4364
+// Section 3, RFC 4659) bound to this prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath) Label() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"label"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// Label (leaf): The single VPN dataplane MPLS label (RFC 4364
+// Section 3, RFC 4659) bound to this prefix.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "label"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/label"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny) Label() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_LabelPathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"label"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// ServiceBindingType (leaf): The VPN dataplane encoding received for this route.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "service-binding_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath) ServiceBindingType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePath{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"service-binding_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// ServiceBindingType (leaf): The VPN dataplane encoding received for this route.
+//
+//	Defining module:      "open-traffic-generator-bgp"
+//	Instantiating module: "open-traffic-generator-bgp"
+//	Path from parent:     "service-binding_type"
+//	Path from root:       "/bgp-peers/bgp-peer/ipv6-mpls-vpn-unicast-prefixes/matched_vrf_routes/vrf/route/state/service-binding/service-binding_type"
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny) ServiceBindingType() *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePathAny {
+	ps := &BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding_ServiceBindingTypePathAny{
+		NodePath: ygnmi.NewNodePath(
+			[]string{"service-binding_type"},
+			map[string]interface{}{},
+			n,
+		),
+		parent: n,
+	}
+	return ps
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPath) State() ygnmi.SingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding] {
+	return ygnmi.NewSingletonQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
+		true,
+		false,
+		false,
+		false,
+		true,
+		false,
+		n,
+		nil,
+		nil,
+		func() *ytypes.Schema {
+			return &ytypes.Schema{
+				Root:       &oc.Root{},
+				SchemaTree: oc.SchemaTree,
+				Unmarshal:  oc.Unmarshal,
+			}
+		},
+		nil,
+		nil,
+	)
+}
+
+// State returns a Query that can be used in gNMI operations.
+func (n *BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBindingPathAny) State() ygnmi.WildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding] {
+	return ygnmi.NewWildcardQuery[*oc.BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding](
+		"BgpPeer_Ipv6MplsVpnUnicastPrefixes_Vrf_Route_ServiceBinding",
 		true,
 		false,
 		false,
