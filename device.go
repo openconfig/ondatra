@@ -80,6 +80,8 @@ const (
 	ARUBA = Vendor(opb.Device_ARUBA)
 	// ALPINE vendor.
 	ALPINE = Vendor(opb.Device_ALPINE)
+	// AGILTRON vendor.
+	AGILTRON = Vendor(opb.Device_AGILTRON)
 )
 
 // String returns the name of the vendor.

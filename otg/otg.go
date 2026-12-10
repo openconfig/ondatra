@@ -33,6 +33,7 @@ import (
 	"github.com/openconfig/ondatra/gnmi"
 	"github.com/openconfig/ondatra/internal/events"
 	"github.com/openconfig/ondatra/internal/rawapis"
+	"google.golang.org/grpc/codes"
 
 	gpb "github.com/openconfig/gnmi/proto/gnmi"
 )
@@ -55,8 +56,29 @@ func (o *OTG) String() string {
 	return fmt.Sprintf("{ate: %s}", o.ate)
 }
 
-// PushConfig pushes config to the ATE.
+// PushConfigOptions contains options for PushConfigOpts.
+type PushConfigOptions struct {
+	// SkipLinkUp, when true, skips bringing up the links of the ports in the
+	// config after pushing it, so the port link state is left unchanged.
+	SkipLinkUp bool
+}
+
+// PushConfig pushes config to the ATE. It leaves the port link state
+// unchanged.
 func (o *OTG) PushConfig(t testing.TB, cfg gosnappi.Config) {
+	t.Helper()
+	o.pushConfig(t, cfg, false)
+}
+
+// PushConfigOpts pushes config to the ATE and then brings up the links of the
+// ports in the config, unless opts.SkipLinkUp is set. A nil opts is the same
+// as empty options.
+func (o *OTG) PushConfigOpts(t testing.TB, cfg gosnappi.Config, opts *PushConfigOptions) {
+	t.Helper()
+	o.pushConfig(t, cfg, opts == nil || !opts.SkipLinkUp)
+}
+
+func (o *OTG) pushConfig(t testing.TB, cfg gosnappi.Config, linkUp bool) {
 	t.Helper()
 	t = events.ActionStarted(t, "Pushing config to %s", o.ate)
 	warns, err := pushConfig(context.Background(), o.ate, cfg)
@@ -66,6 +88,48 @@ func (o *OTG) PushConfig(t testing.TB, cfg gosnappi.Config) {
 	if len(warns) > 0 {
 		t.Logf("PushConfig(t) on %s non-fatal warnings: %v", o.ate, warns)
 	}
+	// Bring up the links of the ports in the config, if requested. There is
+	// nothing to bring up when the config has no ports.
+	if !linkUp || len(cfg.Ports().Items()) == 0 {
+		return
+	}
+	warns, err = o.setLinkState(context.Background(), gosnappi.StatePortLinkState.UP)
+	if isUnimplemented(err) {
+		// Not every OTG implementation supports setting the port link state.
+		t.Logf("PushConfig(t) on %s: skipping link-up step, setting port link state is not implemented: %v", o.ate, err)
+		return
+	}
+	if err != nil {
+		t.Fatalf("PushConfig(t) on %s: failed to set port link state up: %v", o.ate, err)
+	}
+	if len(warns) > 0 {
+		t.Logf("PushConfig(t) on %s non-fatal warnings when setting port link state up: %v", o.ate, warns)
+	}
+}
+
+func (o *OTG) setLinkState(ctx context.Context, state gosnappi.StatePortLinkStateEnum) ([]string, error) {
+	controlState := gosnappi.NewControlState()
+	controlState.Port().Link().SetState(state)
+	resp, err := o.setControlState(ctx, controlState)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Warnings(), nil
+}
+
+// isUnimplemented reports whether err is an OTG error that carries the gRPC
+// Unimplemented status code.
+func isUnimplemented(err error) bool {
+	if err == nil {
+		return false
+	}
+	otgErr, ok := gosnappi.FromError(err)
+	if !ok {
+		return false
+	}
+	// Read the code from the proto because Error.Code panics when it is unset.
+	msg, err := otgErr.Marshal().ToProto()
+	return err == nil && msg.GetCode() == int32(codes.Unimplemented)
 }
 
 func pushConfig(ctx context.Context, ate binding.ATE, cfg gosnappi.Config) ([]string, error) {

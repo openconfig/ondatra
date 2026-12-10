@@ -16,6 +16,7 @@ package otg
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 
@@ -24,6 +25,8 @@ import (
 	"github.com/openconfig/ondatra/fakebind"
 	"github.com/openconfig/testt"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 var (
@@ -49,11 +52,123 @@ func TestFetchConfig(t *testing.T) {
 }
 
 func TestPushConfig(t *testing.T) {
+	fakeSnappi.controlState = nil
 	wantCfg := gosnappi.NewConfig()
 	wantCfg.Ports().Add().SetName("port1")
 	otgAPI.PushConfig(t, wantCfg)
 	if gotCfg := fakeSnappi.config; wantCfg != gotCfg {
 		t.Errorf("PushConfig got unexpected config %v, want %v", gotCfg, wantCfg)
+	}
+	if got := fakeSnappi.controlState; got != nil {
+		t.Errorf("PushConfig got unexpected control state %v, want none", got)
+	}
+}
+
+func TestPushConfigOpts(t *testing.T) {
+	tests := []struct {
+		desc       string
+		opts       *PushConfigOptions
+		noPorts    bool
+		wantLinkUp bool
+	}{{
+		desc:       "nil_opts",
+		wantLinkUp: true,
+	}, {
+		desc:       "empty_opts",
+		opts:       &PushConfigOptions{},
+		wantLinkUp: true,
+	}, {
+		desc: "skip_link_up",
+		opts: &PushConfigOptions{SkipLinkUp: true},
+	}, {
+		desc:    "no_ports",
+		noPorts: true,
+	}}
+	for _, test := range tests {
+		t.Run(test.desc, func(t *testing.T) {
+			fakeSnappi.controlState = nil
+			wantCfg := gosnappi.NewConfig()
+			if !test.noPorts {
+				wantCfg.Ports().Add().SetName("port1")
+			}
+			otgAPI.PushConfigOpts(t, wantCfg, test.opts)
+			if gotCfg := fakeSnappi.config; wantCfg != gotCfg {
+				t.Errorf("PushConfigOpts(opts=%+v) got unexpected config %v, want %v", test.opts, gotCfg, wantCfg)
+			}
+			if !test.wantLinkUp {
+				if got := fakeSnappi.controlState; got != nil {
+					t.Errorf("PushConfigOpts(opts=%+v) got unexpected control state %v, want none", test.opts, got)
+				}
+				return
+			}
+			if fakeSnappi.controlState == nil {
+				t.Fatalf("PushConfigOpts(opts=%+v) did not set the port link state, want %v", test.opts, gosnappi.StatePortLinkState.UP)
+			}
+			if got, want := fakeSnappi.controlState.Port().Link().State(), gosnappi.StatePortLinkState.UP; got != want {
+				t.Errorf("PushConfigOpts(opts=%+v) got unexpected port link state %v, want %v", test.opts, got, want)
+			}
+		})
+	}
+}
+
+func TestPushConfigOptsLinkUpError(t *testing.T) {
+	tests := []struct {
+		desc string
+		err  error
+	}{{
+		desc: "plain_error",
+		err:  errors.New("link up failed"),
+	}, {
+		desc: "grpc_status_error",
+		err:  status.Error(codes.Internal, "link up failed"),
+	}, {
+		desc: "gosnappi_error_without_code",
+		err:  gosnappi.NewError().SetErrors([]string{"link up failed"}),
+	}}
+	for _, test := range tests {
+		t.Run(test.desc, func(t *testing.T) {
+			fakeSnappi.controlStateErr = test.err
+			defer func() { fakeSnappi.controlStateErr = nil }()
+			cfg := gosnappi.NewConfig()
+			cfg.Ports().Add().SetName("port1")
+			gotErr := testt.ExpectFatal(t, func(t testing.TB) {
+				otgAPI.PushConfigOpts(t, cfg, nil)
+			})
+			if wantErr := "failed to set port link state up"; !strings.Contains(gotErr, wantErr) {
+				t.Errorf("PushConfigOpts with link-up error %v got unexpected err %q, want err containing %q", test.err, gotErr, wantErr)
+			}
+		})
+	}
+}
+
+func TestPushConfigOptsLinkUpUnimplemented(t *testing.T) {
+	tests := []struct {
+		desc string
+		err  error
+	}{{
+		desc: "grpc_status_error",
+		err:  status.Error(codes.Unimplemented, "got unimplemented control state request"),
+	}, {
+		desc: "gosnappi_error",
+		err: gosnappi.NewError().
+			SetCode(int32(codes.Unimplemented)).
+			SetErrors([]string{"got unimplemented control state request"}),
+	}}
+	for _, test := range tests {
+		t.Run(test.desc, func(t *testing.T) {
+			fakeSnappi.controlState = nil
+			fakeSnappi.controlStateErr = test.err
+			defer func() { fakeSnappi.controlStateErr = nil }()
+			wantCfg := gosnappi.NewConfig()
+			wantCfg.Ports().Add().SetName("port1")
+			otgAPI.PushConfigOpts(t, wantCfg, nil)
+			if gotCfg := fakeSnappi.config; wantCfg != gotCfg {
+				t.Errorf("PushConfigOpts with link-up error %v got unexpected config %v, want %v", test.err, gotCfg, wantCfg)
+			}
+			if fakeSnappi.controlState == nil {
+				t.Errorf("PushConfigOpts with link-up error %v did not attempt to set the port link state", test.err)
+			}
+		})
 	}
 }
 
@@ -128,10 +243,11 @@ func TestGetCapture(t *testing.T) {
 
 type fakeGosnappi struct {
 	gosnappi.Api
-	config        gosnappi.Config
-	controlState  gosnappi.ControlState
-	controlAction gosnappi.ControlAction
-	captureReq    gosnappi.CaptureRequest
+	config          gosnappi.Config
+	controlState    gosnappi.ControlState
+	controlStateErr error
+	controlAction   gosnappi.ControlAction
+	captureReq      gosnappi.CaptureRequest
 }
 
 func (fg *fakeGosnappi) GetConfig() (gosnappi.Config, error) {
@@ -145,7 +261,7 @@ func (fg *fakeGosnappi) SetConfig(cfg gosnappi.Config) (gosnappi.Warning, error)
 
 func (fg *fakeGosnappi) SetControlState(state gosnappi.ControlState) (gosnappi.Warning, error) {
 	fg.controlState = state
-	return gosnappi.NewWarning(), nil
+	return gosnappi.NewWarning(), fg.controlStateErr
 }
 
 func (fg *fakeGosnappi) SetControlAction(action gosnappi.ControlAction) (gosnappi.ControlActionResponse, error) {
